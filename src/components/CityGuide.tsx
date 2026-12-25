@@ -56,6 +56,9 @@ export function CityGuide({ scenario, items, names }: { scenario: Scenario; item
                         ))}
                       </tbody>
                     </table>
+                    <p className="mt-2 text-sm text-soft">
+                      The median renter in the city itself pays {usd(city.cityMedianGrossRent)}, which includes people on older or regulated leases.
+                    </p>
                   </dd>
                 </div>
                 <div>

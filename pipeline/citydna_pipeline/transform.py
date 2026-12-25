@@ -106,6 +106,10 @@ def provenance(acs_year: int, rpp_year: int) -> dict:
             "40th percentile, with basic utilities. HUD's areas: Phoenix metro; Chicago and its Illinois "
             "suburbs; New York City with Westchester, Rockland and Putnam.",
         ),
+        "cityMedianGrossRent": entry(
+            "What current renters pay", "census-acs", "city", acs,
+            "Median across all home sizes, including rent-regulated tenants. Shown for context only.",
+        ),
         "contractRentShare": entry(
             "Split between rent and utilities", "census-acs", "city", acs,
             "Median rent before utilities divided by median rent with them. The total does not depend on it.",

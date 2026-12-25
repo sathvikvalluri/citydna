@@ -1,157 +1,240 @@
 {
- "version": "synthetic",
- "generatedAt": "2026-12-25",
- "synthetic": true,
- "cities": [
-  {
-   "id": "phoenix",
-   "name": "Phoenix",
-   "state": "AZ",
-   "placeGeoid": "0",
-   "cbsa": "0",
-   "hudArea": "Synthetic",
-   "fairMarketRent": [
-    1300,
-    1400,
-    1700,
-    2300,
-    2600
-   ],
-   "cityMedianGrossRent": 1400,
-   "contractRentShare": 0.9,
-   "priceParity": {
-    "all": 100,
-    "goods": 100,
-    "services": 100
-   },
-   "commute": {
-    "meanOneWayMinutes": 26,
-    "transitShare": 0.02,
-    "driveShare": 0.98,
-    "noVehicleHouseholdShare": 0.08
-   },
-   "transitPassMonthly": 64
-  },
-  {
-   "id": "chicago",
-   "name": "Chicago",
-   "state": "IL",
-   "placeGeoid": "0",
-   "cbsa": "0",
-   "hudArea": "Synthetic",
-   "fairMarketRent": [
-    1400,
-    1500,
-    1700,
-    2200,
-    2600
-   ],
-   "cityMedianGrossRent": 1500,
-   "contractRentShare": 0.9,
-   "priceParity": {
-    "all": 104,
-    "goods": 104,
-    "services": 104
-   },
-   "commute": {
-    "meanOneWayMinutes": 34,
-    "transitShare": 0.2,
-    "driveShare": 0.8,
-    "noVehicleHouseholdShare": 0.27
-   },
-   "transitPassMonthly": 75
-  },
-  {
-   "id": "new-york",
-   "name": "New York",
-   "state": "NY",
-   "placeGeoid": "0",
-   "cbsa": "0",
-   "hudArea": "Synthetic",
-   "fairMarketRent": [
-    2400,
-    2500,
-    2900,
-    3600,
-    3900
-   ],
-   "cityMedianGrossRent": 2500,
-   "contractRentShare": 0.9,
-   "priceParity": {
-    "all": 112,
-    "goods": 112,
-    "services": 112
-   },
-   "commute": {
-    "meanOneWayMinutes": 41,
-    "transitShare": 0.5,
-    "driveShare": 0.5,
-    "noVehicleHouseholdShare": 0.55
-   },
-   "transitPassMonthly": 152,
-   "locality": "nyc"
-  }
- ],
- "costs": {
-  "spendingByHouseholdSize": [
-   {
-    "diningOut": 2400,
-    "entertainment": 2000,
-    "other": 3500,
-    "phone": 700,
-    "outOfPocketHealth": 1200
-   },
-   {
-    "diningOut": 4800,
-    "entertainment": 4000,
-    "other": 7000,
-    "phone": 1400,
-    "outOfPocketHealth": 2400
-   },
-   {
-    "diningOut": 7200,
-    "entertainment": 6000,
-    "other": 10500,
-    "phone": 2100,
-    "outOfPocketHealth": 3600
-   },
-   {
-    "diningOut": 9600,
-    "entertainment": 8000,
-    "other": 14000,
-    "phone": 2800,
-    "outOfPocketHealth": 4800
-   },
-   {
-    "diningOut": 12000,
-    "entertainment": 10000,
-    "other": 17500,
-    "phone": 3500,
-    "outOfPocketHealth": 6000
-   }
+  "version": "2026.12-2a0f7428",
+  "generatedAt": "2026-12-25",
+  "synthetic": false,
+  "cities": [
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "state": "AZ",
+      "placeGeoid": "0455000",
+      "cbsa": "38060",
+      "hudArea": "Phoenix-Mesa-Chandler, AZ MSA",
+      "fairMarketRent": [
+        1390,
+        1493,
+        1734,
+        2287,
+        2537
+      ],
+      "cityMedianGrossRent": 1733.0,
+      "contractRentShare": 0.914,
+      "priceParity": {
+        "all": 103.476,
+        "goods": 94.746,
+        "services": 104.958
+      },
+      "commute": {
+        "meanOneWayMinutes": 26.1,
+        "transitShare": 0.0171,
+        "driveShare": 0.787,
+        "noVehicleHouseholdShare": 0.0743
+      },
+      "transitPassMonthly": 64
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "state": "IL",
+      "placeGeoid": "1714000",
+      "cbsa": "16980",
+      "hudArea": "Chicago-Joliet-Naperville, IL HUD Metro FMR Area",
+      "fairMarketRent": [
+        1678,
+        1780,
+        2011,
+        2586,
+        2954
+      ],
+      "cityMedianGrossRent": 1644.0,
+      "contractRentShare": 0.8826,
+      "priceParity": {
+        "all": 103.644,
+        "goods": 107.621,
+        "services": 100.451
+      },
+      "commute": {
+        "meanOneWayMinutes": 33.6,
+        "transitShare": 0.2113,
+        "driveShare": 0.5266,
+        "noVehicleHouseholdShare": 0.2667
+      },
+      "transitPassMonthly": 75
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "state": "NY",
+      "placeGeoid": "3651000",
+      "cbsa": "35620",
+      "hudArea": "New York, NY HUD Metro FMR Area",
+      "fairMarketRent": [
+        2593,
+        2729,
+        2971,
+        3760,
+        4121
+      ],
+      "cityMedianGrossRent": 1881.0,
+      "contractRentShare": 0.9304,
+      "priceParity": {
+        "all": 113.75,
+        "goods": 111.203,
+        "services": 107.353
+      },
+      "commute": {
+        "meanOneWayMinutes": 40.8,
+        "transitShare": 0.5028,
+        "driveShare": 0.2397,
+        "noVehicleHouseholdShare": 0.5891
+      },
+      "transitPassMonthly": 151.67,
+      "locality": "nyc"
+    }
   ],
-  "carAnnualCost": 6500,
-  "groceryAdultMonthly": {
-   "low": 298.6,
-   "moderate": 369.5,
-   "liberal": 460.9
+  "costs": {
+    "spendingByHouseholdSize": [
+      {
+        "diningOut": 2308.0,
+        "entertainment": 2248.0,
+        "other": 4461.0,
+        "phone": 868.0,
+        "outOfPocketHealth": 1577.0
+      },
+      {
+        "diningOut": 4188.0,
+        "entertainment": 4261.0,
+        "other": 7626.0,
+        "phone": 1537.0,
+        "outOfPocketHealth": 2503.0
+      },
+      {
+        "diningOut": 4700.0,
+        "entertainment": 5877.0,
+        "other": 8969.0,
+        "phone": 1784.0,
+        "outOfPocketHealth": 1917.0
+      },
+      {
+        "diningOut": 6139.0,
+        "entertainment": 4125.0,
+        "other": 9482.0,
+        "phone": 1878.0,
+        "outOfPocketHealth": 2371.0
+      },
+      {
+        "diningOut": 6172.0,
+        "entertainment": 6645.0,
+        "other": 12157.0,
+        "phone": 2163.0,
+        "outOfPocketHealth": 2910.0
+      }
+    ],
+    "carAnnualCost": 6736,
+    "groceryAdultMonthly": {
+      "low": 298.6,
+      "moderate": 369.5,
+      "liberal": 460.9
+    },
+    "groceryChildMonthly": {
+      "low": 211.84,
+      "moderate": 256.7,
+      "liberal": 305.48
+    },
+    "healthPremiumAnnual": {
+      "single": 1672,
+      "family": 7471
+    }
   },
-  "groceryChildMonthly": {
-   "low": 200,
-   "moderate": 250,
-   "liberal": 300
-  },
-  "healthPremiumAnnual": {
-   "single": 1672,
-   "family": 7471
+  "provenance": {
+    "fairMarketRent": {
+      "label": "Rent by home size",
+      "sourceId": "hud-fmr-2027",
+      "level": "metro",
+      "period": "Oct 2026 to Sep 2027",
+      "note": "40th percentile, with basic utilities. HUD's areas: Phoenix metro; Chicago and its Illinois suburbs; New York City with Westchester, Rockland and Putnam."
+    },
+    "cityMedianGrossRent": {
+      "label": "What current renters pay",
+      "sourceId": "census-acs",
+      "level": "city",
+      "period": "2025",
+      "note": "Median across all home sizes, including rent-regulated tenants. Shown for context only."
+    },
+    "contractRentShare": {
+      "label": "Split between rent and utilities",
+      "sourceId": "census-acs",
+      "level": "city",
+      "period": "2025",
+      "note": "Median rent before utilities divided by median rent with them. The total does not depend on it."
+    },
+    "priceParity": {
+      "label": "Local price levels",
+      "sourceId": "bea-rpp",
+      "level": "metro",
+      "period": "2025"
+    },
+    "meanOneWayMinutes": {
+      "label": "Average commute",
+      "sourceId": "census-acs",
+      "level": "city",
+      "period": "2025",
+      "note": "By where people live, excluding remote workers."
+    },
+    "transitShare": {
+      "label": "Commuting by transit, homes without a car",
+      "sourceId": "census-acs",
+      "level": "city",
+      "period": "2025"
+    },
+    "spendingByHouseholdSize": {
+      "label": "Eating out, entertainment, phone, health and other spending",
+      "sourceId": "bls-cex-2025",
+      "level": "national",
+      "period": "2025",
+      "note": "Average for households of your size, scaled to local prices."
+    },
+    "groceries": {
+      "label": "Groceries",
+      "sourceId": "usda-food-2026",
+      "level": "national",
+      "period": "Nov 2026",
+      "note": "Average of the plans for men and women aged 19 to 50, scaled to local prices."
+    },
+    "carAnnualCost": {
+      "label": "Cost of a car",
+      "sourceId": "bls-cesan-2025",
+      "level": "national",
+      "period": "2025",
+      "note": "Average household vehicle spending divided by vehicles per household from the Census Bureau, scaled to local prices."
+    },
+    "healthPremiumAnnual": {
+      "label": "Health premium",
+      "sourceId": "kff-ehbs-2026",
+      "level": "national",
+      "period": "2026",
+      "note": "Average worker share, employer plans."
+    },
+    "transitPhoenix": {
+      "label": "Phoenix transit",
+      "sourceId": "valley-metro-fares",
+      "level": "metro",
+      "period": "Dec 2026",
+      "note": "Monthly cap."
+    },
+    "transitChicago": {
+      "label": "Chicago transit",
+      "sourceId": "cta-fares-2026",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "30-day pass."
+    },
+    "transitNewYork": {
+      "label": "New York transit",
+      "sourceId": "mta-fares-2026",
+      "level": "city",
+      "period": "2026",
+      "note": "Weekly fare cap, over 52 weeks."
+    }
   }
- },
- "provenance": {
-  "fairMarketRent": {
-   "label": "fairMarketRent",
-   "sourceId": "hud-fmr-2027",
-   "level": "metro",
-   "period": "synthetic"
-  }
- }
 }

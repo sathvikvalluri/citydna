@@ -1,0 +1,44 @@
+{
+  "MARPP.zip": {
+    "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
+    "sha256": "0253318617e336a1c97278b309f8ecf01d2f11af99f68d32fc1286e736019a55",
+    "bytes": 152027,
+    "downloaded": "2026-12-25"
+  },
+  "acsdt1y2025-b08013.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b08013.dat",
+    "sha256": "f8715f9889882b8495402ad73116e98f465a7eb213af86e53fbc2aa1c6f6d0e8",
+    "bytes": 485224,
+    "downloaded": "2026-12-25"
+  },
+  "acsdt1y2025-b08201.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b08201.dat",
+    "sha256": "c48b40be8684bd161163a0d2952e7f46c0261881fab2486303c36f5f8d990b4d",
+    "bytes": 2524049,
+    "downloaded": "2026-12-25"
+  },
+  "acsdt1y2025-b08301.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b08301.dat",
+    "sha256": "80d40ed2336020d53381431f879efb3f82a6289ebe5bf7976172b24f348de78f",
+    "bytes": 706838,
+    "downloaded": "2026-12-25"
+  },
+  "acsdt1y2025-b25046.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25046.dat",
+    "sha256": "5dd613cc24529a27249f01f68ff48c56f8f70c38fcb11f9432bf75959e65db7d",
+    "bytes": 418665,
+    "downloaded": "2026-12-25"
+  },
+  "acsdt1y2025-b25058.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25058.dat",
+    "sha256": "097fe6b10e6b0e750b229eaa1fcde6385299ee8708eb0b01ee92f0744b02171e",
+    "bytes": 198682,
+    "downloaded": "2026-12-25"
+  },
+  "acsdt1y2025-b25064.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat",
+    "sha256": "64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886",
+    "bytes": 200519,
+    "downloaded": "2026-12-25"
+  }
+}
