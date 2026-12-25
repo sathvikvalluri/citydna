@@ -34,6 +34,25 @@ const preferencesSchema = z.object({
     maxPopulation: people.optional(),
   }),
 });
+/** Neighborhood search. The workplace is kept as a census tract, never an address. */
+const searchSchema = z.object({
+  cityId: z.string().refine((id) => cityById.has(id)),
+  /** Missing means downtown. */
+  workplaces: z.record(z.string(), z.string().regex(/^\d{11}$/)),
+  mode: z.enum(["car", "transit"]),
+  limits: z.object({
+    maxRent: money.optional(),
+    maxMinutes: z.number().min(0).max(240).optional(),
+    minGroceries: z.number().min(0).max(1000).optional(),
+    minRestaurants: z.number().min(0).max(10_000).optional(),
+    minDepartures: z.number().min(0).max(10_000).optional(),
+    minGreen: z.number().min(0).max(1).optional(),
+    cityOnly: z.boolean().optional(),
+  }),
+});
+export type Search = z.infer<typeof searchSchema>;
+export const DEFAULT_SEARCH: Search = { cityId: "chicago", workplaces: {}, mode: "transit", limits: { maxMinutes: 35 } };
+
 export type Preferences = z.infer<typeof preferencesSchema>;
 export const DEFAULT_PREFERENCES: Preferences = { weights: DEFAULT_WEIGHTS, weather: "mild", limits: {} };
 
@@ -69,6 +88,7 @@ const scenarioSchema = z.object({
   growth: z.object({ salaryGrowth: rate, rentGrowth: rate, inflation: rate, investmentReturn: rate }),
   // Missing in scenarios saved before rankings existed.
   preferences: preferencesSchema.default(DEFAULT_PREFERENCES),
+  search: searchSchema.default(DEFAULT_SEARCH),
 });
 
 export type Scenario = z.infer<typeof scenarioSchema>;
@@ -85,6 +105,7 @@ export const EXAMPLE: Scenario = {
   offers: [newOffer("a", "phoenix", 95_000), newOffer("b", "chicago", 115_000), newOffer("c", "new-york", 140_000)],
   growth: { salaryGrowth: 0.03, rentGrowth: 0.03, inflation: 0.025, investmentReturn: 0 },
   preferences: DEFAULT_PREFERENCES,
+  search: DEFAULT_SEARCH,
 };
 
 const KEY = "citydna.scenario.v1";

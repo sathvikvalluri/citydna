@@ -19,7 +19,9 @@ Compares job offers across US cities by what is left after taxes and living cost
 - Interface text is plain and short.
 
 ## Decisions
-- Static site with no server until spatial queries need one (Phase 3).
+- Static site with no server. Travel times between tracts are precomputed into `public/areas` (written by `build-areas`, never by hand).
+- Neighborhoods are filtered, never scored. Subsidized-looking rents (code `l`) never meet a rent limit.
+- The neighborhood map is a small canvas renderer, not a map library.
 - Salary matching uses bisection because taxes have cliffs.
 - New York recapture is derived from the rate table and tested against the statute.
 - Ranking scores are normalized over all cities before limits apply. Missing data counts as average, never zero.

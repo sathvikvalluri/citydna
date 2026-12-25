@@ -15,6 +15,11 @@ The app lists every figure with its source, area and period at `/method`. The ma
 | FAA, US DOT | Boardings, international passengers | Airport | 2025 | Transcribed from PDF | US government work |
 | Overture Maps land use | Parks and protected land | Within 30 miles of city hall | Dec 2026 | Open data on AWS, no key | ODbL, © OpenStreetMap contributors |
 | Census cartographic boundaries | State outlines | State | 2024 | Zip file, no key | US government work |
+| Census ACS 5-year | Rent by bedrooms | Census tract | 2020 to 2024 | Plain files, no key | US government work |
+| Census boundaries, centers of population | Tract shapes and starting points | Census tract | 2024, 2020 | Zip and text files, no key | US government work |
+| Overture Maps places, roads, divisions | Amenities, driving times, names | Point, road, neighborhood | Dec 2026 | Open data on AWS, no key | CDLA Permissive 2.0 (places), ODbL (roads, names), © OpenStreetMap contributors |
+| Transit timetables (GTFS) through the Mobility Database | Transit times and frequency | Stop | Mostly mid 2026. IndyGo and AC Transit: Feb 2024 | Open file copies, no key | Set by each agency |
+| FHWA Urban Congestion Report | Rush-hour traffic | Metro | Jul to Sep 2025 | Transcribed from PDF | US government work |
 | Transit agencies in all ten cities | Transit passes | Agency | 2026 | Transcribed | Cited facts |
 | IRS, SSA, state tax agencies and statutes | Tax rules | Federal, state, city | 2026, 2027 | Transcribed into `data/tax` | Public record |
 
@@ -30,4 +35,4 @@ The app lists every figure with its source, area and period at `/method`. The ma
 
 ## Planned
 
-GTFS feeds, HUD Small Area rents by ZIP code, and Census tracts.
+HUD Small Area rents by ZIP code, newer timetables for Indianapolis and the East Bay, and commuter rail around New York.

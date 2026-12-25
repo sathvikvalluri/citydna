@@ -369,5 +369,47 @@
     "url": "https://docs.overturemaps.org/guides/base/",
     "license": "ODbL 1.0, © OpenStreetMap contributors",
     "period": "December 2026 release"
+  },
+  "census-acs5-tracts": {
+    "publisher": "US Census Bureau",
+    "title": "American Community Survey 5-year estimates, median gross rent by bedrooms (B25031)",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
+    "license": "US government work",
+    "period": "2020 to 2024"
+  },
+  "census-tracts": {
+    "publisher": "US Census Bureau",
+    "title": "Census tract and place boundaries (cartographic boundary files)",
+    "url": "https://www2.census.gov/geo/tiger/",
+    "license": "US government work",
+    "period": "2020 census tracts"
+  },
+  "census-centers": {
+    "publisher": "US Census Bureau",
+    "title": "Centers of population by census tract",
+    "url": "https://www2.census.gov/geo/docs/reference/cenpop2020/tract/",
+    "license": "US government work",
+    "period": "2020"
+  },
+  "overture-maps": {
+    "publisher": "Overture Maps Foundation",
+    "title": "Places, roads, parks and neighborhood names",
+    "url": "https://docs.overturemaps.org/attribution/",
+    "license": "ODbL and CDLA Permissive 2.0, includes OpenStreetMap data",
+    "period": "December 2026 release"
+  },
+  "gtfs-agencies": {
+    "publisher": "Transit agencies",
+    "title": "Public timetables (GTFS) through the Mobility Database",
+    "url": "https://mobilitydatabase.org/",
+    "license": "Set by each agency, published for public reuse",
+    "period": "Shown under each map"
+  },
+  "fhwa-congestion-2025": {
+    "publisher": "Federal Highway Administration",
+    "title": "Urban Congestion Report, FY 2025 Q4 (travel time index)",
+    "url": "https://ops.fhwa.dot.gov/perf_measurement/ucr/reports/fy2025_q4.pdf",
+    "license": "US government work",
+    "period": "July to September 2025"
   }
 }

@@ -1,0 +1,9 @@
+{
+  "sourceId": "fhwa-congestion-2025",
+  "read": "2026-12-25",
+  "why": "Travel time index, July to September 2025: peak-period time divided by free-flow time.",
+  "index": {
+    "atlanta": 1.36, "austin": 1.37, "boston": 1.29, "chicago": 1.39, "dallas": 1.33,
+    "indianapolis": 1.17, "new-york": 1.32, "phoenix": 1.15, "san-francisco": 1.37, "seattle": 1.39
+  }
+}

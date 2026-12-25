@@ -8,6 +8,7 @@ import { defaultSalary, rankAll } from "@/lib/model";
 import { DEFAULT_PREFERENCES, newOffer, useScenario, type Preferences } from "@/lib/scenario";
 import { AboutYou } from "./AboutYou";
 import { CityMap } from "./CityMap";
+import { Sway } from "./Sway";
 import { CheckField, NumberField, SelectField, Slider } from "./inputs";
 
 const inPlay = (r: Ranked) => r.broken.length === 0 && r.coverage >= MIN_COVERAGE;
@@ -242,6 +243,12 @@ export function Explorer() {
               Each factor is placed between the best and worst of these ten cities, then averaged using your sliders. Figures cover whole cities or metro areas, not neighborhoods. <Link href="/method" className="underline">How scores work</Link>
             </p>
           </section>
+
+          {weighted && ranked.some(inPlay) && (
+            <section aria-label="What sways your ranking" className="border-t-8 border-ground p-4 md:p-6">
+              <Sway ranked={ranked.filter(inPlay)} weights={prefs.weights} />
+            </section>
+          )}
         </div>
       </div>
     </main>

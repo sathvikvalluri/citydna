@@ -4,6 +4,7 @@ import { dataset, sources } from "@/lib/dataset";
 
 export const metadata: Metadata = { title: "Method and sources | CityDNA" };
 
+const AREA_SOURCES = ["census-acs5-tracts", "census-tracts", "census-centers", "overture-maps", "gtfs-agencies", "fhwa-congestion-2025"];
 const LEVEL = { national: "US average", state: "Statewide", metro: "Metro area", county: "Central county", city: "City proper", station: "One weather station" } as const;
 
 function SourceLink({ id }: { id: string }) {
@@ -45,10 +46,24 @@ export default function Method() {
           <li>Nothing about who lives in a city is used.</li>
         </ul>
 
+        <h2 id="neighborhoods">How neighborhoods work</h2>
+        <ul>
+          <li>The map shows census tracts, areas of about 4,000 people, within 12 miles of City Hall and across the whole city. Names mark the closest named place within a mile. They are labels, not boundaries.</li>
+          <li>Rent compares a tract&rsquo;s median with the metro&rsquo;s, using five years of Census surveys, then applies that ratio to HUD&rsquo;s current rent. If too few homes were surveyed, the tract shows no figure.</li>
+          <li>The surveys include long-time tenants and subsidized homes. Rents far below market are marked and never count as affordable.</li>
+          <li>Driving follows real roads at a share of the posted limit, slowed by the metro area&rsquo;s average rush-hour traffic, plus four minutes to park. It does not know which roads jam.</li>
+          <li>Transit uses published timetables for a Wednesday between 7 and 9 am: the walk, half the gap between departures up to ten minutes, the ride and any changes. Indianapolis and the East Bay&rsquo;s AC Transit have timetables from early 2024, the newest available here.</li>
+          <li>Nearby counts cover half a mile in a straight line. Listings can be missing or repeated, so read them as rough. Food stores include small shops.</li>
+          <li>Areas are never scored, and nothing about who lives there is used.</li>
+        </ul>
+
+        <h2>What sways a ranking</h2>
+        <p>For each slider, the app works out exactly where first place changes hands while the other sliders stay put.</p>
+
         <h2>What this leaves out</h2>
         <ul>
           <li>Child tax credits, itemized deductions, a second income, stock pay and student loans are not modeled. Families will often owe less tax than shown.</li>
-          <li>Average commute time describes the whole city, not your route.</li>
+          <li>Average commute time describes the whole city, not your route. Pick a neighborhood to replace it with an estimate for your trip.</li>
           <li>Car costs start from a national average for all vehicles. Insurance and parking can differ a lot by city.</li>
           <li>In the ten-year view, tax brackets rise with inflation.</li>
         </ul>
@@ -70,6 +85,9 @@ export default function Method() {
             </tbody>
           </table>
         </div>
+
+        <h2>Neighborhood data</h2>
+        <ul className="text-sm">{AREA_SOURCES.map((id) => <li key={id}><SourceLink id={id} /> ({sources[id]!.period}). {sources[id]!.license}.</li>)}</ul>
 
         <h2>Tax rules</h2>
         <ul className="text-sm">{taxIds.map((id) => <li key={id}><SourceLink id={id} /> ({sources[id]!.period})</li>)}</ul>

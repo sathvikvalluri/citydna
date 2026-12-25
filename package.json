@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests",
     "test": "vitest run",
+    "bench": "vitest bench --run",
     "test:e2e": "playwright test"
   },
   "dependencies": {

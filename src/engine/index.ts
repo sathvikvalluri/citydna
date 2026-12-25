@@ -7,3 +7,5 @@ export { computeTaxes, type TaxResult } from "./tax";
 export { TAX_RULES } from "./tax/rules";
 export * from "./ranking";
 export * from "./whatif";
+export * from "./sensitivity";
+export * from "./areas";

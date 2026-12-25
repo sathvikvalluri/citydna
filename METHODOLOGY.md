@@ -74,6 +74,38 @@ score    = 100 x sum(weight x position) / sum(weights)
 
 The factors describe places and prices. None describes who lives there.
 
+### What sways the ranking
+
+With every other slider fixed, a city's score is `(A + s x w) / (W + w)`, where `w` is the slider being moved, `s` the city's position on that factor, and `A` and `W` come from the other factors. The denominator is the same for every city, so the order depends only on `A + s x w`, a straight line. The leader at each setting is the upper edge of those ten lines, found from where they cross. No settings are sampled. A test compares the result with rerunning the full ranking at 26 positions of every slider.
+
+## Neighborhoods
+
+The unit is the census tract: every tract with at least 100 residents whose population center is inside the city or within 12 miles of City Hall. Distances start from that population center. Names come from the nearest mapped neighborhood within a mile.
+
+**Rent**
+
+```
+rent = tract median / metro median x HUD rent for the metro area
+```
+
+Both medians come from the 2020 to 2024 Census survey, for the same number of bedrooms. Their ratio says how the tract compares, and HUD sets today's level.
+
+| Code | Meaning |
+| --- | --- |
+| a | The tract's own median for that size |
+| b | Its median for all sizes, because that size had too few surveys |
+| t | The Census figure is "over $3,500", so this is a minimum |
+| l | Below 60% of the metro rent, which usually means subsidized homes. Never counts as meeting a rent limit |
+| x | The margin of error is over 40% of the estimate, or there is no figure |
+
+**Driving.** Shortest path over OpenStreetMap roads (through Overture). Speed is the posted limit times 1.0 on motorways, 0.85 on trunk roads and 0.6 elsewhere, to allow for signals. The total is multiplied by the metro's federal travel time index (1.15 in Phoenix to 1.39 in Chicago) and 4 minutes are added for parking. The speed shares and parking time are judgment calls.
+
+**Transit.** Shortest path over published timetables on the busiest Wednesday in each feed, for trips leaving stops between 7 and 9 am. Walking is 3 mph with a 25% detour, up to 0.75 miles to a stop. Each boarding waits half the gap between departures, at most 10 minutes. This gives a typical trip, not a planned one.
+
+**Nearby.** Food stores, restaurants, cafes and bars within half a mile in a straight line, the share of that circle that is park or protected land, and rush-hour departures an hour with each line and direction counted once.
+
+Areas can be filtered but are not scored. A filter never counts a missing figure as a pass.
+
 ## What-if changes
 
 Changes apply in a fixed order: city, roommates, rent, moving closer, then remote work, car, raise and 401(k). Each is also run alone. When several are on, "combined effect" is the difference between the joint result and the sum of the parts, mostly from tax brackets. The 15% extra rent for living closer is an editable placeholder, not data.
@@ -97,6 +129,11 @@ Each year's salary is deflated to today's dollars, taxed under today's rules and
 - More pay leaves more money, except at the known cliffs above.
 
 ## Known gaps
+
+- Neighborhood rents describe sitting tenants over five years. A new lease in a fast-rising area will cost more.
+- Traffic uses one factor for the whole metro. Bridges, tunnels and downtown streets are often slower than shown, and tolls and parking fees are not included.
+- Timetables differ in age. IndyGo and AC Transit date from February 2024. Some agencies are not loaded, including SamTrans, Bee-Line, Metro-North and the Long Island Rail Road.
+- Overture place counts include some duplicates and closed businesses.
 
 - No child or earned-income tax credits, itemized deductions, second income, equity, or student loans. Families often owe less than shown.
 - HUD rent is a 40th percentile for a large area. New York's includes three suburban counties. It is not a neighborhood figure or a listing.

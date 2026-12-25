@@ -1,4 +1,4 @@
-"""citydna-data fetch-bls | fetch-outdoors | build [--refresh] | check"""
+"""citydna-data fetch-bls | fetch-outdoors | build-areas [city ...] | build [--refresh] | check"""
 
 import argparse
 import hashlib
@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
-from . import config, extract, geography, transform
+from . import areas, config, extract, geography, transform
 from .validate import validate
 
 
@@ -40,6 +40,22 @@ def fetch_outdoors() -> None:
     snapshot = geography.fetch_outdoors(states(extract.Downloader(), "500k"))
     write(config.SNAPSHOTS / "overture_outdoors.json", snapshot)
     print(f"saved open land for {len(snapshot['openLandShare'])} cities")
+
+
+def build_areas(only: list[str]) -> None:
+    fmr = read(config.MANUAL / "hud_fmr_2027.json")["areas"]
+    traffic = read(config.MANUAL / "traffic_2025.json")["index"]
+    downloads = extract.Downloader()
+    for city in config.CITIES:
+        if only and city.id not in only:
+            continue
+        started = time.perf_counter()
+        data = areas.build_areas(city, downloads, fmr[city.hud_area]["rents"], traffic[city.id])
+        size = sum(f.stat().st_size for f in (areas.OUT / city.id).iterdir()) / 1e6
+        print(
+            f"{city.id}: {len(data['tracts'])} areas, {size:.1f} MB, {time.perf_counter() - started:.0f}s",
+            flush=True,
+        )
 
 
 def build(refresh: bool) -> int:
@@ -123,6 +139,8 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("fetch-bls", help="refresh the saved BLS spending series")
     commands.add_parser("fetch-outdoors", help="measure parks near each city from Overture Maps")
+    neighborhoods = commands.add_parser("build-areas", help="neighborhood rents, amenities and commutes")
+    neighborhoods.add_argument("city", nargs="*", help="city ids; all when left out")
     commands.add_parser("build", help="build data/generated").add_argument("--refresh", action="store_true")
     commands.add_parser("check", help="validate the committed dataset")
     args = parser.parse_args()
@@ -130,5 +148,7 @@ def main() -> None:
         fetch_bls()
     elif args.command == "fetch-outdoors":
         fetch_outdoors()
+    elif args.command == "build-areas":
+        build_areas(args.city)
     else:
         sys.exit(build(args.refresh) if args.command == "build" else check())

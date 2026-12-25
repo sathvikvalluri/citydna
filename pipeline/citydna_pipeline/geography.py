@@ -39,11 +39,16 @@ def albers(lon: float, lat: float) -> tuple[float, float]:
     return rho * math.sin(theta), rho0 - rho * math.cos(theta)
 
 
-def read_states(content: bytes) -> dict[str, shapely.Geometry]:
+def read_shapes(content: bytes) -> list[tuple[dict, shapely.Geometry]]:
+    """Records and shapes from a zipped Census shapefile."""
     archive = zipfile.ZipFile(io.BytesIO(content))
     part = {n.rsplit(".", 1)[-1]: io.BytesIO(archive.read(n)) for n in archive.namelist()}
     reader = shapefile.Reader(shp=part["shp"], shx=part["shx"], dbf=part["dbf"])
-    return {s.record["STUSPS"]: shape(s.shape.__geo_interface__) for s in reader.iterShapeRecords()}
+    return [(s.record.as_dict(), shape(s.shape.__geo_interface__)) for s in reader.iterShapeRecords()]
+
+
+def read_states(content: bytes) -> dict[str, shapely.Geometry]:
+    return {record["STUSPS"]: outline for record, outline in read_shapes(content)}
 
 
 def national_map(states: dict[str, shapely.Geometry], width: int = 960, pad: int = 12) -> dict:

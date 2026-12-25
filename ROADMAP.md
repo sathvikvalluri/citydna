@@ -14,13 +14,15 @@
 - National map and explore mode
 - What-if changes, alone and combined, shown before and after
 
-## Phase 3
-- Rent by ZIP code and census tract, commute areas from a workplace, amenities
-- PostGIS and FastAPI, with query benchmarks
-- Sensitivity analysis for rankings
-- HUD API access in place of transcribed rents (needs a free token)
+## Phase 3: done
+- Rent, food stores, restaurants, parks and transit service for census tracts in all ten cities
+- Rush-hour travel times between every pair of tracts, by road and by transit
+- Neighborhood map with a workplace, filters and a list, feeding rent and commute back into an offer
+- Exact sensitivity analysis for the city ranking
+- PostGIS and FastAPI were planned and dropped: precomputed files answer the same questions with no server
 
 ## Phase 4
+- HUD API access in place of transcribed rents (needs a free token)
 - Child tax credits and second incomes
 - Performance and accessibility audits
 - Hosting and public launch

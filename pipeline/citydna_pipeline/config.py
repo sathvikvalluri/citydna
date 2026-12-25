@@ -71,3 +71,52 @@ CEX_ITEMS = (
 
 def cex_series(item: str, size: str) -> str:
     return f"CXU{item}LB05{size}M"
+
+
+# ---- Neighborhood level -----------------------------------------------------
+AREA_RADIUS_MILES = 12  # tracts this close to city hall are covered, plus the whole city
+WALK_RADIUS_MILES = 0.5  # "nearby" for amenities: about ten minutes on foot
+ACS5_YEAR = 2024
+ACS5_BASE = (
+    f"https://www2.census.gov/programs-surveys/acs/summary_file/{ACS5_YEAR}/table-based-SF/data/5YRData"
+)
+TRACTS_URL = "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_{state}_tract_500k.zip"
+PLACES_URL = "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_{state}_place_500k.zip"
+CENTERS_URL = "https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR{state}.txt"
+# The Mobility Database keeps a public copy of each agency's schedule.
+GTFS_URL = "https://storage.googleapis.com/storage/v1/b/mdb-latest/o/{feed}?alt=media"
+AREA_STATES = {
+    "atlanta": ("13",), "austin": ("48",), "boston": ("25",), "chicago": ("17", "18"), "dallas": ("48",),
+    "indianapolis": ("18",), "new-york": ("36", "34"), "phoenix": ("04",), "san-francisco": ("06",),
+    "seattle": ("53",),
+}  # fmt: skip
+_MTA = "us-new-york-mta-new-york-city-transit"
+GTFS_FEEDS: dict[str, tuple[str, ...]] = {
+    "atlanta": ("us-georgia-metropolitan-atlanta-rapid-transit-authority-marta-gtfs-368.zip",),
+    "austin": ("us-texas-capital-metro-gtfs-150.zip",),
+    "boston": ("us-massachusetts-massachusetts-bay-transportation-authority-mbta-gtfs-437.zip",),
+    "chicago": (
+        "us-illinois-chicago-transit-authority-cta-gtfs-389.zip", "us-illinois-pace-bus-gtfs-2347.zip",
+        "us-illinois-metra-gtfs-2854.zip",
+    ),
+    "dallas": ("us-texas-dallas-area-rapid-transit-dart-gtfs-152.zip",),
+    "indianapolis": ("us-indiana-indygo-gtfs-1237.zip",),
+    "new-york": (
+        f"{_MTA}-mta-gtfs-516.zip", f"{_MTA}-mta-gtfs-510.zip", f"{_MTA}-gtfs-512.zip",
+        f"{_MTA}-mta-gtfs-513.zip", f"{_MTA}-mta-gtfs-514.zip", f"{_MTA}-mta-gtfs-520.zip",
+        f"{_MTA}-mta-gtfs-528.zip", "us-new-jersey-port-authority-trans-hudson-path-gtfs-517.zip",
+        "us-new-jersey-new-jersey-transit-nj-transit-gtfs-508.zip",
+        "us-new-york-nyc-ferry-gtfs-515.zip",
+    ),
+    "phoenix": ("us-arizona-valley-metro-vm-gtfs-147.zip",),
+    "san-francisco": (
+        "us-california-san-francisco-municipal-transportation-agency-sfmta-gtfs-2886.zip",
+        "us-california-bay-area-rapid-transit-bart-gtfs-53.zip",
+        "us-california-alameda-contra-costa-transit-district-ac-transit-gtfs-1244.zip",
+        "us-california-caltrain-gtfs-54.zip",
+        "us-california-golden-gate-transit-gtfs-67.zip",
+    ),
+    "seattle": (
+        "us-washington-king-county-metro-gtfs-1330.zip", "us-washington-sound-transit-gtfs-268.zip",
+    ),
+}  # fmt: skip
