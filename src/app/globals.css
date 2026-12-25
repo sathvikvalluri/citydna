@@ -35,3 +35,8 @@ input[type="range"] { width: 100%; accent-color: var(--color-ink); min-height: 1
 @media (prefers-reduced-motion: no-preference) {
   .morph { transition: width 0.25s ease, left 0.25s ease, height 0.25s ease; }
 }
+
+/* Map dots carry rank numbers. Phones shrink the map, so the dots grow to stay readable and tappable. */
+.city-dot:focus-visible { outline: none; }
+.city-dot:focus-visible circle { stroke: var(--color-mark); stroke-width: 4; }
+@media (max-width: 639px) { .city-dot .dot { transform: scale(1.9); } }

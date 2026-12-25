@@ -11,7 +11,9 @@ const HEAD = 30;
  * Each offer is a strip as long as its gross pay, on one shared dollar scale, cut
  * into where the money goes. Ribbons join the same band in neighboring offers.
  */
-export function Strands({ items, names }: { items: Evaluated[]; names: string[] }) {
+export function Strands({ items, names, title = "Where the money goes", children }: {
+  items: Evaluated[]; names: string[]; title?: string; children?: React.ReactNode;
+}) {
   const [active, setActive] = useState<string>("left");
   const [monthly, setMonthly] = useState(true);
   const per = monthly ? 12 : 1;
@@ -35,8 +37,8 @@ export function Strands({ items, names }: { items: Evaluated[]; names: string[] 
     <div>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="wide text-2xl">Where the money goes</h2>
-          <p className="mt-1 max-w-[62ch] text-soft">Strips share one scale, so a longer strip is a bigger salary. Pick a row or a band to trace it across offers.</p>
+          <h2 className="wide text-2xl">{title}</h2>
+          <p className="mt-1 max-w-[62ch] text-soft">{children ?? "Strips share one scale, so a longer strip is a bigger salary. Pick a row or a band to trace it across offers."}</p>
         </div>
         <div role="group" aria-label="Show amounts" className="flex">
           {[true, false].map((m) => (
@@ -67,8 +69,8 @@ export function Strands({ items, names }: { items: Evaluated[]; names: string[] 
             }),
           )}
         </svg>
-        {items.map(({ budget, offer }, i) => (
-          <div key={offer.id}>
+        {items.map(({ budget }, i) => (
+          <div key={i}>
             <p className="absolute left-0 flex w-full items-baseline gap-2 whitespace-nowrap" style={{ top: rowTop(i) - 27 }}>
               <span className="bg-white pr-1 font-semibold">{names[i]}</span>
               <span className="num bg-white px-1 text-sm text-soft">{money(budget.gross)} gross{monthly ? " a month" : ""}</span>

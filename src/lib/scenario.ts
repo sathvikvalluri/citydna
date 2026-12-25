@@ -1,10 +1,41 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
+import { FACTOR_IDS, type FactorId, type Weights } from "@/engine";
 import { cityById } from "./dataset";
 
 const money = z.number().finite().min(0).max(5_000_000);
 const rate = z.number().min(-0.2).max(1);
+
+/** Importance of each factor, 0 (ignore) to 5. A starting point, not advice. */
+const DEFAULT_WEIGHTS: Weights = {
+  leftover: 5, savings: 0, housing: 3, transit: 2, commute: 2, weather: 2,
+  nightlife: 1, outdoors: 2, restaurants: 2, walkability: 2, airport: 1,
+};
+const weight = z.number().min(0).max(5);
+const weights = z.object(Object.fromEntries(FACTOR_IDS.map((id) => [id, weight])) as Record<FactorId, typeof weight>);
+const people = z.number().int().min(0).max(100_000_000);
+const days = z.number().int().min(0).max(365);
+
+const preferencesSchema = z.object({
+  weights,
+  weather: z.enum(["mild", "no-freeze", "no-heat", "dry"]),
+  /** Pay to assume in cities without an offer. */
+  salaryElsewhere: money.optional(),
+  limits: z.object({
+    minLeftoverAnnual: money.optional(),
+    maxMonthlyRent: money.optional(),
+    maxCommuteMinutes: z.number().min(0).max(240).optional(),
+    carFree: z.boolean().optional(),
+    internationalAirport: z.boolean().optional(),
+    maxHotDays: days.optional(),
+    maxFreezingNights: days.optional(),
+    minPopulation: people.optional(),
+    maxPopulation: people.optional(),
+  }),
+});
+export type Preferences = z.infer<typeof preferencesSchema>;
+export const DEFAULT_PREFERENCES: Preferences = { weights: DEFAULT_WEIGHTS, weather: "mild", limits: {} };
 
 const scenarioSchema = z.object({
   profile: z.object({
@@ -36,6 +67,8 @@ const scenarioSchema = z.object({
     travelMode: z.enum(["car", "transit"]).optional(),
   })).min(1).max(4),
   growth: z.object({ salaryGrowth: rate, rentGrowth: rate, inflation: rate, investmentReturn: rate }),
+  // Missing in scenarios saved before rankings existed.
+  preferences: preferencesSchema.default(DEFAULT_PREFERENCES),
 });
 
 export type Scenario = z.infer<typeof scenarioSchema>;
@@ -51,6 +84,7 @@ export const EXAMPLE: Scenario = {
   },
   offers: [newOffer("a", "phoenix", 95_000), newOffer("b", "chicago", 115_000), newOffer("c", "new-york", 140_000)],
   growth: { salaryGrowth: 0.03, rentGrowth: 0.03, inflation: 0.025, investmentReturn: 0 },
+  preferences: DEFAULT_PREFERENCES,
 };
 
 const KEY = "citydna.scenario.v1";

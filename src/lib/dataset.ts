@@ -1,5 +1,6 @@
 import type { City, GeoLevel, NationalCosts } from "@/engine";
 import raw from "@data/generated/dataset.json";
+import rawMap from "@data/generated/us-map.json";
 import rawSources from "@data/sources.json";
 
 export interface Source {
@@ -31,3 +32,12 @@ export interface Dataset {
 export const dataset = raw as unknown as Dataset;
 export const sources = rawSources as Record<string, Source>;
 export const cityById = new Map(dataset.cities.map((c) => [c.id, c]));
+
+/** State outlines already projected to SVG by the pipeline. */
+export interface UsMap {
+  width: number;
+  height: number;
+  states: { id: string; path: string }[];
+  cities: Record<string, [number, number]>;
+}
+export const usMap = rawMap as unknown as UsMap;

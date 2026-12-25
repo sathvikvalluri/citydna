@@ -15,6 +15,12 @@
 - **Arizona**: 2.5% above the federal standard deduction amount. The 2027 deduction is derived from Arizona having matched the federal amount in 2025 and 2026; the state has not published 2027 forms.
 - **Illinois**: 4.95%, less one exemption per person. Exemptions vanish above $250,000 of income ($500,000 joint).
 - **New York State**: graduated rates plus "recapture". Above $107,650 of adjusted gross income, the benefit of the lower brackets is taken back over the next $50,000. The $140,000 example sits inside that range.
+- **California**: graduated rates plus 1% above $1 million, less exemption credits taken off the tax. State Disability Insurance has no wage limit. The 2027 estimate uses the 2026 schedule, as the state instructs. The cut in credits at high incomes is not modeled.
+- **Massachusetts**: 5% after exemptions and up to $2,000 of payroll tax, plus 4% above $1,107,750 (2026). Paid leave insurance is charged up to the Social Security wage base.
+- **Georgia**: 4.99% above the standard deduction. A 2027 cut to 4.865% depends on revenue tests, and the state had not announced it when checked on December 25, 2026, so 2026 rules are carried forward.
+- **Indiana**: 2.95% in 2026 and 2.90% in 2027, plus Marion County's 2.02% on the same taxable income.
+- **Washington**: no tax on wages. Paid Leave (up to the wage base) and WA Cares (no limit) are included.
+- **Texas**: no income tax.
 - **New York City**: resident tax, less the school tax credits. The credit amounts come from the 2025 instructions and are carried forward.
 
 ### New York recapture
@@ -50,6 +56,28 @@ Bisection is used instead of Newton's method because the function has a kink at 
 
 The break-even salary uses the same solver with the savings goal as its target.
 
+## City ranking
+
+Each city gets 11 factors: cash left over, total savings, housing share of take-home pay, transit use, commute, weather, bars, open land, restaurants, walking and biking, and airport size.
+
+```
+position = 0.5 + (value - midpoint) / max(high - low, minimum spread)     flipped when lower is better
+score    = 100 x sum(weight x position) / sum(weights)
+```
+
+`high`, `low` and `midpoint` come from all ten cities. The minimum spread (for example $12,000 a year of cash, or 15 minutes of commute) stops a trivial gap from counting as much as a decisive one. Its values are judgment calls, listed in `src/engine/ranking.ts`.
+
+- **Limits** are pass or fail and never touch the score.
+- **Missing data** is scored as the average of the known cities, so it neither punishes nor rewards. The app shows how much of your weighting is backed by data and the range the score could take. Below 60% coverage a city is not ranked. A city's missing value never changes another city's score.
+- **International airports**: the source lists only the 40 busiest gateways, and the smallest have under 1 million passengers. An unlisted airport therefore fails the "1 million international passengers" limit, but its count is shown as unknown.
+- **Score is relative.** 70 means strong among these ten cities for these weights. It is not a grade.
+
+The factors describe places and prices. None describes who lives there.
+
+## What-if changes
+
+Changes apply in a fixed order: city, roommates, rent, moving closer, then remote work, car, raise and 401(k). Each is also run alone. When several are on, "combined effect" is the difference between the joint result and the sum of the parts, mostly from tax brackets. The 15% extra rent for living closer is an editable placeholder, not data.
+
 ## Hourly pay
 
 Take-home pay divided by work hours plus commuting hours. Commuting hours are minutes x 2 x office days x weeks worked.
@@ -60,17 +88,23 @@ Each year's salary is deflated to today's dollars, taxed under today's rules and
 
 ## Verification
 
-- Every bracket boundary for three filing statuses, two years and three jurisdictions.
+- Every bracket boundary for three filing statuses and two years, for federal, New York State and New York City.
 - New York schedules, recapture and tax-table rows against published figures.
+- California schedules against the published base amounts, and Washington's Paid Leave against its published yearly maximum.
+- The seven Phase 2 cities at $120,000 against the same kind of separate calculation, within $3.
 - The three-offer scenario against a separate Python calculation from the printed tax tables, within $3 on every column.
 - Every dollar of gross pay is accounted for.
 - More pay leaves more money, except at the known cliffs above.
 
 ## Known gaps
 
-- No child or earned-income tax credits, itemized deductions, second income, equity, student loans or state disability insurance. Families often owe less than shown.
+- No child or earned-income tax credits, itemized deductions, second income, equity, or student loans. Families often owe less than shown.
 - HUD rent is a 40th percentile for a large area. New York's includes three suburban counties. It is not a neighborhood figure or a listing.
 - Average spending includes homeowners and all ages, not only recent graduates.
 - Local differences in car insurance and parking are not captured. This probably understates the cost of a car in Chicago and New York.
+- Restaurant and bar counts cover the central county, which is much larger than the city for Phoenix, Chicago, Dallas and Seattle.
+- Park shapes come from OpenStreetMap contributors, so coverage varies by region.
+- Walking and biking shows how people commute, not sidewalk quality.
+- The San Francisco pass covers Muni, not BART.
 - Average commute is by where people live, not by workplace.
 - The New York weekly transit cap is used as a monthly pass. Someone riding only to work may pay less.

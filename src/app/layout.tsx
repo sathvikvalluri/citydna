@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { dataset } from "@/lib/dataset";
+import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CityDNA: compare job offers by what you keep",
-  description: "Compare job offers across cities after taxes, rent and everyday costs, using public data.",
+  title: "CityDNA: find where your pay and your life fit",
+  description: "Compare job offers and find cities that fit you, after taxes, rent and everyday costs. Built on public data.",
 };
 export const viewport: Viewport = { themeColor: "#14262d" };
 
@@ -14,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <header className="bg-ink text-white">
-          <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 md:px-6">
+          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 md:px-6">
             <Link href="/" className="wide flex items-center gap-2 text-xl">
               <span aria-hidden className="flex h-5 items-stretch gap-[2px]">
                 {["#00b894", "#f47230", "#257de0", "#f2a600"].map((c, i) => (
@@ -23,10 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
               CityDNA
             </Link>
-            <nav className="flex gap-5 text-sm font-medium">
-              <Link href="/" className="hover:underline">Compare</Link>
-              <Link href="/method" className="hover:underline">Method and sources</Link>
-            </nav>
+            <SiteNav />
           </div>
         </header>
         {dataset.synthetic && (

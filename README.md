@@ -1,8 +1,12 @@
 # CityDNA
 
-CityDNA answers one question: where would my salary give me the best life? Type in job offers from different cities and it shows what you would keep after taxes, rent and everyday costs, what salary would match an offer somewhere else, and what living there would look like.
+CityDNA answers one question: where would my salary give me the best life? It has three tools:
 
-Phase 1 covers Phoenix, Chicago and New York City for tax years 2026 and 2027. All calculations run in the browser. Salaries are never sent to a server.
+- **Offers** compares job offers by what you keep after taxes, rent and everyday costs, and finds the salary that would match elsewhere.
+- **Best cities** ranks ten cities by what matters to you, on a map, with limits you set and the reasons behind each score.
+- **What if** shows how roommates, a raise, remote work or a move would change your budget.
+
+It covers Atlanta, Austin, Boston, Chicago, Dallas, Indianapolis, New York, Phoenix, San Francisco and Seattle, for tax years 2026 and 2027. All calculations run in the browser. Salaries are never sent to a server.
 
 ## Run it
 
@@ -31,6 +35,7 @@ npm run build && npx playwright install chromium && npm run test:e2e
 cd pipeline
 uv run citydna-data build --refresh   # download, transform, validate, write data/generated
 uv run citydna-data fetch-bls         # refresh the saved BLS series (25 keyless requests a day)
+uv run citydna-data fetch-outdoors    # measure parks near each city from Overture Maps
 uv run citydna-data check             # validate what is committed
 ```
 

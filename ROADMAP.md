@@ -7,17 +7,18 @@
 - Data pipeline with validation, versioning and a monthly refresh
 - Unit, browser and pipeline tests, CI, Docker
 
-## Phase 2
-- Seven more cities. New tax rules are needed for Massachusetts, California, Georgia and Indiana (with Marion County tax). Texas and Washington have no wage income tax, but Washington has payroll programs to add.
-- HUD API access in place of transcribed rents
+## Phase 2: done
+- Seven more cities, with tax rules for six more states and Marion County, Indiana
+- Climate, parks, restaurants, bars, walking and airport data from public sources
 - City ranking with adjustable weights, hard limits and explicit handling of missing data
 - National map and explore mode
-- Saved what-if scenarios shown side by side
+- What-if changes, alone and combined, shown before and after
 
 ## Phase 3
 - Rent by ZIP code and census tract, commute areas from a workplace, amenities
 - PostGIS and FastAPI, with query benchmarks
 - Sensitivity analysis for rankings
+- HUD API access in place of transcribed rents (needs a free token)
 
 ## Phase 4
 - Child tax credits and second incomes

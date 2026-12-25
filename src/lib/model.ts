@@ -1,6 +1,8 @@
-import { computeBudget, TAX_RULES, type Budget, type City, type Context } from "@/engine";
+import {
+  candidateFor, computeBudget, rankCities, TAX_RULES, type Budget, type City, type Context, type Ranked,
+} from "@/engine";
 import { cityById, dataset } from "./dataset";
-import type { Scenario } from "./scenario";
+import { newOffer, type Scenario } from "./scenario";
 
 export interface Evaluated {
   offer: Scenario["offers"][number];
@@ -19,6 +21,25 @@ export function evaluate(scenario: Scenario): Evaluated[] {
     const city = cityById.get(offer.cityId)!;
     return { offer, city, budget: computeBudget(offer, scenario.profile, city, ctx) };
   });
+}
+
+/** Pay assumed where there is no offer: the middle of the offers in hand. */
+export function defaultSalary({ offers }: Scenario): number {
+  const pay = offers.map((o) => o.salary).sort((a, b) => a - b);
+  const mid = pay.length / 2;
+  return pay.length % 2 ? pay[Math.floor(mid)]! : (pay[mid - 1]! + pay[mid]!) / 2;
+}
+
+/** Every city, using the best offer there or the assumed salary. */
+export function rankAll(scenario: Scenario): Ranked[] {
+  const ctx = contextFor(scenario);
+  const { profile, preferences, offers } = scenario;
+  const salary = preferences.salaryElsewhere ?? defaultSalary(scenario);
+  const candidates = dataset.cities.map((city) => {
+    const here = offers.filter((o) => o.cityId === city.id).sort((a, b) => b.salary - a.salary)[0];
+    return candidateFor(city, here ?? newOffer(city.id, city.id, salary), profile, ctx);
+  });
+  return rankCities(candidates, profile, preferences.weights, preferences.weather, preferences.limits);
 }
 
 /** Names offers by city, adding a number when one city appears twice. */
@@ -48,8 +69,8 @@ export const BANDS: Band[] = [
       { label: "Federal income tax", value: (b) => b.taxes.federal },
       { label: "Social Security and Medicare", value: (b) => b.taxes.socialSecurity + b.taxes.medicare },
       { label: "State income tax", value: (b) => b.taxes.state },
-      { label: "State paid leave insurance", value: (b) => b.taxes.stateInsurance },
-      { label: "City income tax", value: (b) => b.taxes.local },
+      { label: "State leave and care insurance", value: (b) => b.taxes.stateInsurance },
+      { label: "City or county income tax", value: (b) => b.taxes.local },
     ],
   },
   { key: "retirement", label: "Your 401(k)", color: "#00b894", value: (b) => b.retirement },

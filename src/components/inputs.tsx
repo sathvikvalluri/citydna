@@ -93,3 +93,12 @@ export function Slider({ label, value, min, max, step, onChange, display }: Slid
     </div>
   );
 }
+
+export function CheckField({ label, checked, onChange, hint }: { label: string; checked: boolean; onChange: (v: boolean) => void; hint?: string }) {
+  return (
+    <label className="flex min-h-10 cursor-pointer items-center gap-2.5 text-sm font-medium">
+      <input type="checkbox" className="h-5 w-5 shrink-0 accent-ink" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>{label}{hint && <span className="block text-xs font-normal text-soft">{hint}</span>}</span>
+    </label>
+  );
+}

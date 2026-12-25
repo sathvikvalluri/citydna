@@ -22,5 +22,7 @@ Compares job offers across US cities by what is left after taxes and living cost
 - Static site with no server until spatial queries need one (Phase 3).
 - Salary matching uses bisection because taxes have cliffs.
 - New York recapture is derived from the rate table and tested against the statute.
+- Ranking scores are normalized over all cities before limits apply. Missing data counts as average, never zero.
+- The national map is SVG paths projected by the pipeline. No map library.
 - HUD rent includes utilities, so utilities are never added on top.
 - Do not add Claude as a commit co-author.

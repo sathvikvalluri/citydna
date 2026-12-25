@@ -17,6 +17,7 @@ export default function Method() {
     ...Object.values(r.states).flatMap((s) => [...s.sourceIds, ...s.insurance.flatMap((plan) => plan.sourceIds)]),
     ...Object.values(r.localities).flatMap((l) => l.sourceIds),
   ]))];
+  const notes = [...new Set(Object.values(TAX_RULES).flatMap((r) => Object.values(r.states)).flatMap((s) => (s.note ? [`${s.name}: ${s.note}`] : [])))];
   return (
     <main className="mx-auto max-w-[900px] px-4 py-8 md:px-6">
       <div className="rounded bg-sheet p-5 md:p-8 [&_h2]:mb-2 [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-bold [&_li]:mb-1.5 [&_p]:max-w-[68ch] [&_ul]:max-w-[68ch] [&_ul]:list-disc [&_ul]:pl-5">
@@ -26,7 +27,7 @@ export default function Method() {
         <h2>How a budget is built</h2>
         <ul>
           <li>Your health premium comes out before all taxes. Your 401(k) comes out before income tax, but after Social Security and Medicare.</li>
-          <li>Income tax is charged bracket by bracket. New York&rsquo;s extra charge on incomes above $107,650 is included, as are New York City&rsquo;s resident tax and its school tax credits.</li>
+          <li>Income tax is charged bracket by bracket. State leave and disability insurance is included, as are New York City&rsquo;s and Marion County&rsquo;s own income taxes.</li>
           <li>Rent is HUD&rsquo;s Fair Market Rent for the home size you pick. That figure is the 40th percentile for the metro area and already includes basic utilities.</li>
           <li>Groceries follow a USDA food plan. Eating out, entertainment, health costs and other spending start from what an average US household of your size spends.</li>
           <li>Those US averages are scaled to local prices with the government&rsquo;s regional price index.</li>
@@ -34,6 +35,15 @@ export default function Method() {
 
         <h2>How matching salaries are found</h2>
         <p>The app runs the full budget at different salaries and halves the search range until it finds the dollar amount where your money left over matches the other city. It accounts for every tax bracket along the way.</p>
+
+        <h2>How cities are scored</h2>
+        <ul>
+          <li>Each factor is placed between the best and worst of the ten cities, then averaged using the importance you set. A score compares these cities with each other. It is not a grade.</li>
+          <li>Small gaps stay small. A few hundred dollars never counts as much as a few thousand.</li>
+          <li>Must-haves are pass or fail. They set cities aside and never change a score.</li>
+          <li>Missing figures count as average, and the city shows how sure its score is. With too little data, a city is not ranked.</li>
+          <li>Nothing about who lives in a city is used.</li>
+        </ul>
 
         <h2>What this leaves out</h2>
         <ul>
@@ -63,7 +73,7 @@ export default function Method() {
 
         <h2>Tax rules</h2>
         <ul className="text-sm">{taxIds.map((id) => <li key={id}><SourceLink id={id} /> ({sources[id]!.period})</li>)}</ul>
-        {Object.values(TAX_RULES).flatMap((r) => Object.values(r.states)).filter((s) => s.note).map((s) => <p key={s.name} className="mt-3 text-sm text-soft">{s.name}: {s.note}</p>)}
+        {notes.map((note) => <p key={note} className="mt-3 text-sm text-soft">{note}</p>)}
       </div>
     </main>
   );
