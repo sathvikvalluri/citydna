@@ -3,7 +3,11 @@ name = "citydna-pipeline"
 version = "0.1.0"
 description = "Builds CityDNA's city dataset from public sources"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pyarrow>=27.0.0",
+    "pyshp>=3.2.0",
+    "shapely>=2.2.0",
+]
 
 [project.scripts]
 citydna-data = "citydna_pipeline.cli:main"

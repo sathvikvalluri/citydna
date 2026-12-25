@@ -82,6 +82,27 @@ def rpp_table(content: bytes) -> tuple[int, dict[str, dict[int, float | None]]]:
     return year, table
 
 
+def cbp_establishments(
+    content: bytes, counties: set[str], naics: tuple[str, ...]
+) -> dict[str, dict[str, int]]:
+    """Business counts from County Business Patterns, as {industry: {county: count}}."""
+    out: dict[str, dict[str, int]] = {code: {} for code in naics}
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        name = next(n for n in archive.namelist() if n.endswith(".txt"))
+        with archive.open(name) as raw:
+            for row in csv.DictReader(io.TextIOWrapper(raw, "latin-1")):
+                county = row["fipstate"] + row["fipscty"]
+                if row["naics"] in out and county in counties:
+                    out[row["naics"]][county] = int(row["est"])
+    return out
+
+
+def normals_rows(content: bytes) -> list[dict[str, str]]:
+    """NOAA pads numbers with spaces, so strip every cell."""
+    rows = csv.DictReader(io.StringIO(content.decode()))
+    return [{k: (v or "").strip() for k, v in row.items()} for row in rows]
+
+
 def fetch_cex(year: int = config.CEX_YEAR) -> dict:
     """Household spending from the BLS API, which allows 25 series per keyless request."""
     ids = [config.cex_series(i, s) for i in config.CEX_ITEMS for s in config.CEX_SIZES]

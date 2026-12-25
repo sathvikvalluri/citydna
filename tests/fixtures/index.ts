@@ -7,7 +7,9 @@ export const makeCity = (over: Partial<City> = {}): City => ({
   fairMarketRent: [900, 1000, 1200, 1600, 2000], cityMedianGrossRent: 1100, contractRentShare: 0.9,
   priceParity: { all: 100, goods: 100, services: 100 },
   commute: { meanOneWayMinutes: 30, transitShare: 0.05, driveShare: 0.8, noVehicleHouseholdShare: 0.05 },
-  transitPassMonthly: 100, ...over,
+  transitPassMonthly: 100, population: 500_000, walkBikeShare: 0.05, restaurantsPer10k: 20, barsPer10k: 2,
+  climate: { comfortableDays: 200, hotDays: 30, freezingNights: 30, wetDays: 100, julyHigh: 88, januaryLow: 30, station: "Synthetic" },
+  openLandShare: 0.1, airports: { codes: ["TST"], annualBoardings: 10_000_000, internationalPassengers: 2_000_000 }, ...over,
 });
 
 export const phoenixLike = makeCity({ id: "az" });

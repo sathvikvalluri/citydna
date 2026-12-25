@@ -18,8 +18,15 @@
     "vehiclePurchases": 5023, "gasoline": 2503, "otherVehicleExpenses": 4765
   },
   "transitMonthly": {
-    "phoenix": { "sourceId": "valley-metro-fares", "monthlyCap": 64 },
-    "chicago": { "sourceId": "cta-fares-2026", "monthlyCap": 75 },
-    "new-york": { "sourceId": "mta-fares-2026", "weeklyCap": 35 }
+    "atlanta": { "sourceId": "marta-fares", "monthlyCap": 95, "note": "30-day pass." },
+    "austin": { "sourceId": "capmetro-fares", "monthlyCap": 41.25, "note": "Local monthly fare." },
+    "boston": { "sourceId": "mbta-fares", "monthlyCap": 90, "note": "Monthly LinkPass for bus and subway." },
+    "chicago": { "sourceId": "cta-fares-2026", "monthlyCap": 75, "note": "30-day pass." },
+    "dallas": { "sourceId": "dart-fares", "monthlyCap": 126, "note": "Local monthly pass." },
+    "indianapolis": { "sourceId": "indygo-fares", "weeklyCap": 24.75, "note": "Weekly fare cap, over 52 weeks." },
+    "new-york": { "sourceId": "mta-fares-2026", "weeklyCap": 35, "note": "Weekly fare cap, over 52 weeks." },
+    "phoenix": { "sourceId": "valley-metro-fares", "monthlyCap": 64, "note": "Monthly cap." },
+    "san-francisco": { "sourceId": "sfmta-fares-2027", "monthlyCap": 90, "note": "Muni monthly pass from January 4, 2027, without BART." },
+    "seattle": { "sourceId": "orca-fares-2026", "monthlyCap": 108, "note": "Regional pass covering $3.00 trips." }
   }
 }

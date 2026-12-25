@@ -1,10 +1,47 @@
 {
   "sourceId": "hud-fmr-2027",
-  "why": "huduser.gov answers automated downloads with a browser check, so these rows are transcribed. Phoenix and Chicago come from FY2027_FMR_Schedule.pdf; New York comes from HUD's area summary page. The 1, 2 and 3 bedroom values were cross-checked against a second publication.",
+  "why": "huduser.gov answers automated downloads with a browser check, so these rows are transcribed. Phoenix and Chicago come from FY2027_FMR_Schedule.pdf; the others come from HUD's area summary pages.",
   "read": "2026-12-25",
   "areas": {
-    "METRO38060M38060": { "name": "Phoenix-Mesa-Chandler, AZ MSA", "rents": [1390, 1493, 1734, 2287, 2537] },
-    "METRO16980M16980": { "name": "Chicago-Joliet-Naperville, IL HUD Metro FMR Area", "rents": [1678, 1780, 2011, 2586, 2954] },
-    "METRO35620MM5600": { "name": "New York, NY HUD Metro FMR Area", "rents": [2593, 2729, 2971, 3760, 4121] }
+    "METRO38060M38060": {
+      "name": "Phoenix-Mesa-Chandler, AZ MSA",
+      "rents": [1390, 1493, 1734, 2287, 2537]
+    },
+    "METRO16980M16980": {
+      "name": "Chicago-Joliet-Naperville, IL HUD Metro FMR Area",
+      "rents": [1678, 1780, 2011, 2586, 2954]
+    },
+    "METRO35620MM5600": {
+      "name": "New York, NY HUD Metro FMR Area",
+      "rents": [2593, 2729, 2971, 3760, 4121]
+    },
+    "METRO12060M12060": {
+      "name": "Atlanta-Sandy Springs-Roswell, GA HUD Metro FMR Area",
+      "rents": [1554, 1619, 1762, 2099, 2493]
+    },
+    "METRO12420M12420": {
+      "name": "Austin-Round Rock-San Marcos, TX MSA",
+      "rents": [1447, 1530, 1817, 2292, 2689]
+    },
+    "METRO14460MM1120": {
+      "name": "Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area",
+      "rents": [2440, 2518, 3008, 3584, 3953]
+    },
+    "METRO19100M19100": {
+      "name": "Dallas, TX HUD Metro FMR Area",
+      "rents": [1491, 1536, 1807, 2275, 2892]
+    },
+    "METRO26900M26900": {
+      "name": "Indianapolis-Carmel, IN HUD Metro FMR Area",
+      "rents": [1187, 1336, 1536, 1991, 2425]
+    },
+    "METRO41860MM7360": {
+      "name": "San Francisco, CA HUD Metro FMR Area",
+      "rents": [2574, 3003, 3697, 4832, 5439]
+    },
+    "METRO42660MM7600": {
+      "name": "Seattle-Bellevue, WA HUD Metro FMR Area",
+      "rents": [2091, 2180, 2549, 3324, 3954]
+    }
   }
 }

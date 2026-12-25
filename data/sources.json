@@ -180,5 +180,194 @@
     "url": "https://www.bls.gov/news.release/archives/cesan_10292026.htm",
     "license": "US government work",
     "period": "2025"
+  },
+  "ca-rates-2026": {
+    "publisher": "California Franchise Tax Board",
+    "title": "2026 tax rate schedules",
+    "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf",
+    "license": "State government publication",
+    "period": "Tax year 2026"
+  },
+  "ca-taxnews-2026": {
+    "publisher": "California Franchise Tax Board",
+    "title": "Tax News: 2026 indexed deductions and credits",
+    "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+    "license": "State government publication",
+    "period": "Tax year 2026"
+  },
+  "ca-sdi": {
+    "publisher": "California Employment Development Department",
+    "title": "Payroll tax rates and withholding",
+    "url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+    "license": "State government publication",
+    "period": "2026 and 2027"
+  },
+  "ma-exemptions": {
+    "publisher": "Massachusetts Department of Revenue",
+    "title": "Personal income tax exemptions",
+    "url": "https://www.mass.gov/info-details/personal-income-tax-exemptions",
+    "license": "State government publication",
+    "period": "Current"
+  },
+  "ma-circular-m": {
+    "publisher": "Massachusetts Department of Revenue",
+    "title": "Circular M: withholding tables, including the 4% surtax",
+    "url": "https://www.mass.gov/doc/massachusetts-circular-m-income-tax-withholding-tables-at-50-effective-january-1-2026/download",
+    "license": "State government publication",
+    "period": "2026, with the 2027 draft"
+  },
+  "ma-pfml": {
+    "publisher": "Massachusetts Department of Family and Medical Leave",
+    "title": "Contribution rates and calculator",
+    "url": "https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator",
+    "license": "State government publication",
+    "period": "2026 and 2027"
+  },
+  "ga-employer-2026": {
+    "publisher": "Georgia Department of Revenue",
+    "title": "2026 Employer's Tax Guide (September 2026)",
+    "url": "https://dor.georgia.gov/employers-tax-guide",
+    "license": "State government publication",
+    "period": "Tax year 2026"
+  },
+  "in-rates": {
+    "publisher": "Indiana Department of Revenue",
+    "title": "Rates, fees and penalties",
+    "url": "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/",
+    "license": "State government publication",
+    "period": "2026 and 2027"
+  },
+  "in-exemptions": {
+    "publisher": "Indiana Department of Revenue",
+    "title": "Departmental Notice 1: withholding for state and county income tax",
+    "url": "https://www.in.gov/dor/files/dn01.pdf",
+    "license": "State government publication",
+    "period": "2027"
+  },
+  "in-marion-2026": {
+    "publisher": "USDA National Finance Center",
+    "title": "Indiana county income tax withholding",
+    "url": "https://help.nfc.usda.gov/bulletins/2026/1775234392.htm",
+    "license": "US government work",
+    "period": "2026"
+  },
+  "tx-no-income-tax": {
+    "publisher": "Texas Comptroller of Public Accounts",
+    "title": "Taxes administered by the state (no personal income tax)",
+    "url": "https://comptroller.texas.gov/taxes/",
+    "license": "State government publication",
+    "period": "Current"
+  },
+  "wa-paid-leave": {
+    "publisher": "Washington Employment Security Department",
+    "title": "Paid Leave premiums",
+    "url": "https://paidleave.wa.gov/updates",
+    "license": "State government publication",
+    "period": "2026"
+  },
+  "wa-paid-leave-2027": {
+    "publisher": "Washington Employment Security Department",
+    "title": "Paid Leave premium rate for 2027",
+    "url": "https://esd.wa.gov/node/3525",
+    "license": "State government publication",
+    "period": "2027"
+  },
+  "wa-cares": {
+    "publisher": "WA Cares Fund",
+    "title": "Employer information: premium rate",
+    "url": "https://wacaresfund.wa.gov/employers",
+    "license": "State government publication",
+    "period": "2026 and 2027"
+  },
+  "sfmta-fares-2027": {
+    "publisher": "SFMTA",
+    "title": "Muni fare changes from January 4, 2027",
+    "url": "https://www.sfmta.com/notices/muni-fare-changes-effective-jan-4-2027",
+    "license": "Fare facts from the operator's website",
+    "period": "From January 2027"
+  },
+  "mbta-fares": {
+    "publisher": "MBTA",
+    "title": "Fares",
+    "url": "https://www.mbta.com/fares",
+    "license": "Fare facts from the operator's website",
+    "period": "December 2026"
+  },
+  "orca-fares-2026": {
+    "publisher": "ORCA",
+    "title": "Product and price list",
+    "url": "https://info.myorca.com/wp-content/uploads/ORCA-Product-and-Price-List-06.1.26.pdf",
+    "license": "Fare facts from the operator's website",
+    "period": "June 2026"
+  },
+  "dart-fares": {
+    "publisher": "Dallas Area Rapid Transit",
+    "title": "Local monthly pass price",
+    "url": "https://www.dart.org/fare/general-fares-and-overview/fares/cost-calculator",
+    "license": "Fare facts from the operator's website",
+    "period": "December 2026"
+  },
+  "capmetro-fares": {
+    "publisher": "CapMetro",
+    "title": "Fares",
+    "url": "https://capmetro.org/fares",
+    "license": "Fare facts from the operator's website",
+    "period": "December 2026"
+  },
+  "marta-fares": {
+    "publisher": "MARTA",
+    "title": "Fare programs",
+    "url": "https://itsmarta.com/fare-programs.aspx",
+    "license": "Fare facts from the operator's website",
+    "period": "December 2026"
+  },
+  "indygo-fares": {
+    "publisher": "IndyGo",
+    "title": "Fares and passes",
+    "url": "https://www.indygo.net/fares-and-passes/",
+    "license": "Fare facts from the operator's website",
+    "period": "December 2026"
+  },
+  "census-cbp": {
+    "publisher": "US Census Bureau",
+    "title": "County Business Patterns",
+    "url": "https://www.census.gov/programs-surveys/cbp.html",
+    "license": "US government work",
+    "period": "2023"
+  },
+  "noaa-normals": {
+    "publisher": "NOAA",
+    "title": "US Climate Normals, 1991 to 2020",
+    "url": "https://registry.opendata.aws/noaa-climate-normals/",
+    "license": "US government work",
+    "period": "1991 to 2020"
+  },
+  "faa-enplanements-2025": {
+    "publisher": "Federal Aviation Administration",
+    "title": "Commercial service airports by passenger boardings",
+    "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/ARP-CY2025-commercial-service-enplanements.pdf",
+    "license": "US government work",
+    "period": "2025"
+  },
+  "dot-international-2025": {
+    "publisher": "US Department of Transportation",
+    "title": "US international air passenger statistics, table 6",
+    "url": "https://www.transportation.gov/sites/dot.gov/files/2026-08/US%20International%20Air%20Passenger%20and%20Freight%20Statistics%202025_Q4.pdf",
+    "license": "US government work",
+    "period": "2025"
+  },
+  "census-tiger": {
+    "publisher": "US Census Bureau",
+    "title": "TIGER/Line area landmarks and cartographic boundaries",
+    "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+    "license": "US government work",
+    "period": "2024 and 2025"
+  },
+  "overture-land-use": {
+    "publisher": "Overture Maps Foundation",
+    "title": "Land use, built from OpenStreetMap",
+    "url": "https://docs.overturemaps.org/guides/base/",
+    "license": "ODbL 1.0, © OpenStreetMap contributors",
+    "period": "December 2026 release"
   }
 }

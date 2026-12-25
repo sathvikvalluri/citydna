@@ -5,6 +5,12 @@
     "bytes": 152027,
     "downloaded": "2026-12-25"
   },
+  "acsdt1y2025-b01003.dat": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b01003.dat",
+    "sha256": "e069f662055361efed54caed3541942dd14eaa4eaa1f72598eca2daa2258101a",
+    "bytes": 242468,
+    "downloaded": "2026-12-25"
+  },
   "acsdt1y2025-b08013.dat": {
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b08013.dat",
     "sha256": "f8715f9889882b8495402ad73116e98f465a7eb213af86e53fbc2aa1c6f6d0e8",
@@ -39,6 +45,198 @@
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat",
     "sha256": "64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886",
     "bytes": 200519,
+    "downloaded": "2026-12-25"
+  },
+  "cbp_counties.zip": {
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23co.zip",
+    "sha256": "e9539e96ceb91608ad44ab1cfc651d7c1ff9b88bddfe7a8ff64134ccde6e9603",
+    "bytes": 12919520,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00013874.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00013874.csv",
+    "sha256": "9d9193a64d721e32a0e9f96642b53fa8e9a86e7c191392cec81910a037f68a62",
+    "bytes": 76972,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00013958.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00013958.csv",
+    "sha256": "c6940c36e976545926d3ff6ce8e47ef648d25b3dc52c2e11a6c9e7869ee110e9",
+    "bytes": 76963,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00013960.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00013960.csv",
+    "sha256": "fac5b98ab4d6b112052974883d8467e522c6057d4232e2e969a7411b7e3544c3",
+    "bytes": 76961,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00014739.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00014739.csv",
+    "sha256": "f7e5000250eb0584b4490b3a37fa6d69259c04de4e4a944fe48793f16a272ea5",
+    "bytes": 71576,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00023183.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00023183.csv",
+    "sha256": "a32254d9876c484c44b648919df0ebd1c83a68132962eff363de675429307e7b",
+    "bytes": 64812,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00023272.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00023272.csv",
+    "sha256": "20cc063cc09050a61354449e8196baca01fe7f58d6410d5ce9c0ceccbaba77a4",
+    "bytes": 64804,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00024233.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00024233.csv",
+    "sha256": "95345733f5237ceaa2c75058f82863ca6c70c960adef8b6cb34620cddb917c86",
+    "bytes": 76968,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00093819.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00093819.csv",
+    "sha256": "24e2569d97cc8003a9a94df590a7d40d070eeb8e5b9321d5178ba2d89d3ab3af",
+    "bytes": 76958,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00094728.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00094728.csv",
+    "sha256": "bf479e8067e0706700cff19c93b4f10df17e160a7c3042956900eb2e02531e66",
+    "bytes": 76967,
+    "downloaded": "2026-12-25"
+  },
+  "normals-annualseasonal-USW00094846.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-annualseasonal/1991-2020/access/USW00094846.csv",
+    "sha256": "1b1f398eaade2f928f3de84d812d6d0d26e5bbd21de7495e96fba79f75462efd",
+    "bytes": 76967,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00013874.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00013874.csv",
+    "sha256": "a33b00be5c3e8ebec2233d53b951e31d1d2ccb26ff9f21676e6eda33c985e68d",
+    "bytes": 669868,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00013958.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00013958.csv",
+    "sha256": "0af1ef7ed24d2ac17a8e51e7b0bdeb8ec312e055895c5260f533c9e22012f40e",
+    "bytes": 666574,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00013960.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00013960.csv",
+    "sha256": "8c04953a2d7633459f248c3ca2f7f96a0638bca012b89ef997d99870c1c72b49",
+    "bytes": 665842,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00014739.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00014739.csv",
+    "sha256": "31d209bc392525c147989a4a8211ee0134862ab7f433e3ab8105ee7547f11ffa",
+    "bytes": 578628,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00023183.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00023183.csv",
+    "sha256": "e7381ad88c6712cc53423c771ace5d01696a1f9e0735ba0e54cda811bcb15c5d",
+    "bytes": 465102,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00023272.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00023272.csv",
+    "sha256": "687a062dde097c2d1610245e1fd6b057eb68b58e8855ae5077dad35e67025775",
+    "bytes": 462174,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00024233.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00024233.csv",
+    "sha256": "814471d5e7b1365158d6c527ae5311f4dc6c699e1eb6fca7a654a2126c7fd87a",
+    "bytes": 668404,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00093819.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00093819.csv",
+    "sha256": "bfa82c7c42e2321039aadc0716b38fffae34685b21934d0579ae2d2abb206f64",
+    "bytes": 664744,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00094728.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00094728.csv",
+    "sha256": "cfdbd597e9455fef5a448fc0b6c5550826e3b541c3e67ed0331ca74803d0da1d",
+    "bytes": 668038,
+    "downloaded": "2026-12-25"
+  },
+  "normals-daily-USW00094846.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-daily/1991-2020/access/USW00094846.csv",
+    "sha256": "8955c950dd6c9930ba834550d1b34cdf02aba47202d4e8cd169be89fc83c6c6e",
+    "bytes": 668038,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00013874.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00013874.csv",
+    "sha256": "247efb017818fa819a45c58d6d4e8c2f147e54149625e79ac8b6cd542248f099",
+    "bytes": 41762,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00013958.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00013958.csv",
+    "sha256": "15e9be4c19e6fdc1d85aa3e356efe895d59c948fd9d863986c2c0a4291bda0af",
+    "bytes": 41654,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00013960.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00013960.csv",
+    "sha256": "20c2f4aecc7ee447094e62fec42df4839018de0a0e56088a934cb3de0bd9d08c",
+    "bytes": 41630,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00014739.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00014739.csv",
+    "sha256": "1bb07c8fdfb70b874471ce3a1472d74ad244d573ce618c5412b361642da507a6",
+    "bytes": 38764,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00023183.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00023183.csv",
+    "sha256": "4166c6f7ea99d97c881a2d0976cb9ad96d7dfc7f140bae2f98aa31b87ee4461a",
+    "bytes": 31632,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00023272.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00023272.csv",
+    "sha256": "12a09e7aec3b15a1bffbc81a82fe9dfaefee1f38c8ddcd76dc311dc3c293ead5",
+    "bytes": 31536,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00024233.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00024233.csv",
+    "sha256": "f0c57d0023b3eb8f3688df745fe7ea4483e9cdbae25ae7bb8f9fe523aab6a095",
+    "bytes": 41714,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00093819.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00093819.csv",
+    "sha256": "7f97093b569024b71835e84d8802c69621ca09a985b4c9df85600116a0a02108",
+    "bytes": 41594,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00094728.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00094728.csv",
+    "sha256": "7a8d8f2d6e97a2000d959383784cd8034d8fdf1560705bb47f3d65642b37e0fd",
+    "bytes": 41702,
+    "downloaded": "2026-12-25"
+  },
+  "normals-monthly-USW00094846.csv": {
+    "url": "https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/access/USW00094846.csv",
+    "sha256": "65c35b2681c4d4007d29814deff5ff04543939e8b3ad9d31f83b448a0ac46a9c",
+    "bytes": 41702,
+    "downloaded": "2026-12-25"
+  },
+  "states_20m.zip": {
+    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip",
+    "sha256": "7bc773d83c01b6df69b8aada9c2b5983d97f22f4551947cc5c00b87c663223ef",
+    "bytes": 187671,
     "downloaded": "2026-12-25"
   }
 }

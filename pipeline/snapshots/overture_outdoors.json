@@ -1,0 +1,18 @@
+{
+  "sourceId": "overture-land-use",
+  "release": "2026-12-16.0",
+  "read": "2026-12-25",
+  "radiusMiles": 30,
+  "openLandShare": {
+    "atlanta": 0.0259,
+    "austin": 0.0461,
+    "boston": 0.16,
+    "chicago": 0.0925,
+    "dallas": 0.0333,
+    "indianapolis": 0.0134,
+    "new-york": 0.1008,
+    "phoenix": 0.1287,
+    "san-francisco": 0.2189,
+    "seattle": 0.1422
+  }
+}

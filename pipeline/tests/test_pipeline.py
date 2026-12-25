@@ -4,9 +4,12 @@ import json
 import zipfile
 
 import pytest
+import shapely
 
 from citydna_pipeline import extract, transform
 from citydna_pipeline.config import OUT, REPO, CityConfig
+from citydna_pipeline.geography import albers, open_land_share
+from citydna_pipeline.transform import MissingValue, build_airports, build_climate
 from citydna_pipeline.validate import validate
 
 DATASET = json.loads((OUT / "dataset.json").read_text())
@@ -36,7 +39,7 @@ def test_price_parities_use_the_latest_year_and_keep_gaps():
 
 
 def test_a_missing_input_stops_the_build():
-    city = CityConfig("x", "X", "AZ", "01", "1", "A")
+    city = CityConfig("x", "X", "AZ", "01", "1", "A", ("01001",), "S", (0, 0))
     empty = {t: {} for t in ("b08013", "b08201", "b08301", "b25058", "b25064")}
     with pytest.raises(transform.MissingValue, match="x b08301 E001"):
         transform.build_city(city, empty, {}, {"areas": {}}, {})
@@ -60,3 +63,46 @@ def test_validation_catches_bad_data(change, message):
     broken = copy.deepcopy(DATASET)
     change(broken)
     assert any(message in problem for problem in validate(broken, SOURCES))
+
+
+def test_the_map_puts_north_up_and_west_left():
+    seattle, miami = albers(-122.3, 47.6), albers(-80.2, 25.8)
+    assert seattle[0] < miami[0]
+    assert seattle[1] > miami[1]
+
+
+def test_open_land_counts_overlaps_once_and_ignores_water():
+    center = (40.0, -100.0)
+    land = shapely.box(-100, 39, -98, 41)  # everything west of the center is water
+    park = shapely.box(-100, 40, -98, 41)  # the northern half of the land
+    share = open_land_share(center, land, [park, shapely.box(-99.9, 40.1, -99.8, 40.2)])
+    assert share == pytest.approx(0.5, abs=1e-6)
+    marine = shapely.box(-102, 39, -100, 41)
+    assert open_land_share(center, land, [marine]) == pytest.approx(0, abs=1e-6)
+
+
+def normals(high="72.0"):
+    days = [{"DATE": f"d{i}", "STATION": "S", "DLY-TMAX-NORMAL": high} for i in range(365)]
+    year = {"STATION": "S", "NAME": "TEST", "ANN-TMAX-AVGNDS-GRTH090": "10.4",
+            "ANN-TMIN-AVGNDS-LSTH032": "5", "ANN-PRCP-AVGNDS-GE001HI": "80"}  # fmt: skip
+    months = [
+        {"DATE": f"{m:02}", "STATION": "S", "MLY-TMAX-NORMAL": "80", "MLY-TMIN-NORMAL": "30"}
+        for m in range(1, 13)
+    ]
+    return {"annualseasonal": [year], "monthly": months, "daily": [*days, {**days[0], "DATE": "02-29"}]}
+
+
+def test_climate_ignores_leap_day_and_includes_both_ends_of_the_comfortable_range():
+    assert build_climate(normals("60.0"))["comfortableDays"] == 365
+    assert build_climate(normals("85.0"))["comfortableDays"] == 365
+    assert build_climate(normals("85.1"))["comfortableDays"] == 0
+    broken = normals()
+    broken["annualseasonal"][0]["ANN-TMAX-AVGNDS-GRTH090"] = ""
+    with pytest.raises(MissingValue):
+        build_climate(broken)
+
+
+def test_an_unlisted_gateway_stays_unknown_instead_of_zero():
+    row = {"code": "AAA", "boardings": 5, "international": None}
+    assert build_airports([row])["internationalPassengers"] is None
+    assert build_airports([row, {**row, "international": 3}])["internationalPassengers"] == 3

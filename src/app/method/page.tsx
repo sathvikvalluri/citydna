@@ -4,7 +4,7 @@ import { dataset, sources } from "@/lib/dataset";
 
 export const metadata: Metadata = { title: "Method and sources | CityDNA" };
 
-const LEVEL = { national: "US average", state: "Statewide", metro: "Metro area", city: "City proper" } as const;
+const LEVEL = { national: "US average", state: "Statewide", metro: "Metro area", county: "Central county", city: "City proper", station: "One weather station" } as const;
 
 function SourceLink({ id }: { id: string }) {
   const s = sources[id]!;
@@ -14,7 +14,7 @@ function SourceLink({ id }: { id: string }) {
 export default function Method() {
   const taxIds = [...new Set(Object.values(TAX_RULES).flatMap((r) => [
     ...r.federal.sourceIds, ...r.payroll.sourceIds, ...r.retirement.sourceIds,
-    ...Object.values(r.states).flatMap((s) => [...s.sourceIds, ...("employeeInsurance" in s ? s.employeeInsurance.sourceIds : [])]),
+    ...Object.values(r.states).flatMap((s) => [...s.sourceIds, ...s.insurance.flatMap((plan) => plan.sourceIds)]),
     ...Object.values(r.localities).flatMap((l) => l.sourceIds),
   ]))];
   return (

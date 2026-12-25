@@ -12,94 +12,31 @@
   },
   "brackets": {
    "single": [
-    [
-     0,
-     0.1
-    ],
-    [
-     12800,
-     0.12
-    ],
-    [
-     52025,
-     0.22
-    ],
-    [
-     109125,
-     0.24
-    ],
-    [
-     208325,
-     0.32
-    ],
-    [
-     264550,
-     0.35
-    ],
-    [
-     661375,
-     0.37
-    ]
+    [0, 0.1],
+    [12800, 0.12],
+    [52025, 0.22],
+    [109125, 0.24],
+    [208325, 0.32],
+    [264550, 0.35],
+    [661375, 0.37]
    ],
    "married": [
-    [
-     0,
-     0.1
-    ],
-    [
-     25600,
-     0.12
-    ],
-    [
-     104050,
-     0.22
-    ],
-    [
-     218250,
-     0.24
-    ],
-    [
-     416650,
-     0.32
-    ],
-    [
-     529100,
-     0.35
-    ],
-    [
-     793650,
-     0.37
-    ]
+    [0, 0.1],
+    [25600, 0.12],
+    [104050, 0.22],
+    [218250, 0.24],
+    [416650, 0.32],
+    [529100, 0.35],
+    [793650, 0.37]
    ],
    "head": [
-    [
-     0,
-     0.1
-    ],
-    [
-     18250,
-     0.12
-    ],
-    [
-     69650,
-     0.22
-    ],
-    [
-     109100,
-     0.24
-    ],
-    [
-     208300,
-     0.32
-    ],
-    [
-     264550,
-     0.35
-    ],
-    [
-     661350,
-     0.37
-    ]
+    [0, 0.1],
+    [18250, 0.12],
+    [69650, 0.22],
+    [109100, 0.24],
+    [208300, 0.32],
+    [264550, 0.35],
+    [661350, 0.37]
    ]
   }
  },
@@ -125,170 +62,314 @@
  },
  "states": {
   "AZ": {
-   "kind": "flat",
    "name": "Arizona",
    "sourceIds": [
     "az-140a-2026",
     "irs-ty2027"
    ],
-   "rate": 0.025,
+   "note": "Arizona has not published 2027 forms. The 2027 standard deduction is derived from Arizona matching the federal amount, as it did in 2025 and 2026.",
+   "brackets": {
+    "single": [
+     [0, 0.025]
+    ],
+    "married": [
+     [0, 0.025]
+    ],
+    "head": [
+     [0, 0.025]
+    ]
+   },
    "standardDeduction": {
     "single": 16600,
     "married": 33200,
     "head": 24925
    },
-   "exemptionPerPerson": 0,
-   "exemptionPerDependent": 0,
-   "note": "Arizona has not published 2027 forms. The 2027 standard deduction is derived from Arizona matching the federal amount, as it did in 2025 and 2026."
+   "exemption": {
+    "filer": {
+     "single": 0,
+     "married": 0,
+     "head": 0
+    },
+    "perDependent": 0
+   },
+   "insurance": []
+  },
+  "CA": {
+   "name": "California",
+   "sourceIds": [
+    "ca-rates-2026",
+    "ca-taxnews-2026"
+   ],
+   "note": "California sets 2027 brackets in late 2027 and tells taxpayers to estimate with the 2026 tables until then. Exemption credits shrink at high incomes; that reduction is not modeled.",
+   "brackets": {
+    "single": [
+     [0, 0.01],
+     [11456, 0.02],
+     [27157, 0.04],
+     [42861, 0.06],
+     [59498, 0.08],
+     [75197, 0.093],
+     [384109, 0.103],
+     [460927, 0.113],
+     [768213, 0.123],
+     [1000000, 0.133]
+    ],
+    "married": [
+     [0, 0.01],
+     [22912, 0.02],
+     [54314, 0.04],
+     [85722, 0.06],
+     [118996, 0.08],
+     [150394, 0.093],
+     [768218, 0.103],
+     [921854, 0.113],
+     [1000000, 0.123],
+     [1536426, 0.133]
+    ],
+    "head": [
+     [0, 0.01],
+     [22927, 0.02],
+     [54316, 0.04],
+     [70018, 0.06],
+     [86654, 0.08],
+     [102356, 0.093],
+     [522385, 0.103],
+     [626864, 0.113],
+     [1000000, 0.123],
+     [1044771, 0.133]
+    ]
+   },
+   "standardDeduction": {
+    "single": 5900,
+    "married": 11800,
+    "head": 11800
+   },
+   "exemption": {
+    "filer": {
+     "single": 0,
+     "married": 0,
+     "head": 0
+    },
+    "perDependent": 0
+   },
+   "credit": {
+    "filer": {
+     "single": 158,
+     "married": 316,
+     "head": 158
+    },
+    "perDependent": 491
+   },
+   "insurance": [
+    {
+     "name": "State Disability Insurance",
+     "sourceIds": [
+      "ca-sdi"
+     ],
+     "rate": 0.014
+    }
+   ]
+  },
+  "GA": {
+   "name": "Georgia",
+   "sourceIds": [
+    "ga-employer-2026"
+   ],
+   "note": "A cut to 4.865% in 2027 depends on state revenue tests. Georgia had not announced it when this was checked, so 2026 rules are used.",
+   "brackets": {
+    "single": [
+     [0, 0.0499]
+    ],
+    "married": [
+     [0, 0.0499]
+    ],
+    "head": [
+     [0, 0.0499]
+    ]
+   },
+   "standardDeduction": {
+    "single": 15000,
+    "married": 30000,
+    "head": 15000
+   },
+   "exemption": {
+    "filer": {
+     "single": 0,
+     "married": 0,
+     "head": 0
+    },
+    "perDependent": 5000
+   },
+   "insurance": []
   },
   "IL": {
-   "kind": "flat",
    "name": "Illinois",
    "sourceIds": [
     "il-exemption-2027"
    ],
-   "rate": 0.0495,
+   "brackets": {
+    "single": [
+     [0, 0.0495]
+    ],
+    "married": [
+     [0, 0.0495]
+    ],
+    "head": [
+     [0, 0.0495]
+    ]
+   },
    "standardDeduction": {
     "single": 0,
     "married": 0,
     "head": 0
    },
-   "exemptionPerPerson": 3025,
-   "exemptionPerDependent": 3025,
-   "exemptionIncomeLimit": {
-    "single": 250000,
-    "married": 500000,
-    "head": 250000
-   }
+   "exemption": {
+    "filer": {
+     "single": 3025,
+     "married": 6050,
+     "head": 3025
+    },
+    "perDependent": 3025,
+    "incomeLimit": {
+     "single": 250000,
+     "married": 500000,
+     "head": 250000
+    }
+   },
+   "insurance": []
+  },
+  "IN": {
+   "name": "Indiana",
+   "sourceIds": [
+    "in-rates",
+    "in-exemptions"
+   ],
+   "brackets": {
+    "single": [
+     [0, 0.029]
+    ],
+    "married": [
+     [0, 0.029]
+    ],
+    "head": [
+     [0, 0.029]
+    ]
+   },
+   "standardDeduction": {
+    "single": 0,
+    "married": 0,
+    "head": 0
+   },
+   "exemption": {
+    "filer": {
+     "single": 1000,
+     "married": 2000,
+     "head": 1000
+    },
+    "perDependent": 2500
+   },
+   "insurance": []
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "sourceIds": [
+    "ma-exemptions",
+    "ma-circular-m"
+   ],
+   "note": "The 2027 threshold for the 4% surtax comes from the state's draft withholding guide.",
+   "brackets": {
+    "single": [
+     [0, 0.05],
+     [1143700, 0.09]
+    ],
+    "married": [
+     [0, 0.05],
+     [1143700, 0.09]
+    ],
+    "head": [
+     [0, 0.05],
+     [1143700, 0.09]
+    ]
+   },
+   "standardDeduction": {
+    "single": 0,
+    "married": 0,
+    "head": 0
+   },
+   "exemption": {
+    "filer": {
+     "single": 4400,
+     "married": 8800,
+     "head": 6800
+    },
+    "perDependent": 1000
+   },
+   "payrollTaxDeductionCap": 2000,
+   "insurance": [
+    {
+     "name": "Paid Family and Medical Leave",
+     "sourceIds": [
+      "ma-pfml"
+     ],
+     "rate": 0.0046,
+     "wageCap": "socialSecurity"
+    }
+   ]
   },
   "NY": {
-   "kind": "graduated",
    "name": "New York",
    "sourceIds": [
     "ny-tax-law-601",
     "ny-it201-2026"
    ],
+   "note": "Rates are the 2027 schedule in Tax Law section 601. The standard deduction is carried over from 2026.",
+   "brackets": {
+    "single": [
+     [0, 0.038],
+     [8500, 0.043],
+     [11700, 0.0505],
+     [13900, 0.053],
+     [80650, 0.058],
+     [215400, 0.0685],
+     [1077550, 0.0965],
+     [5000000, 0.103],
+     [25000000, 0.109]
+    ],
+    "married": [
+     [0, 0.038],
+     [17150, 0.043],
+     [23600, 0.0505],
+     [27900, 0.053],
+     [161550, 0.058],
+     [323200, 0.0685],
+     [2155350, 0.0965],
+     [5000000, 0.103],
+     [25000000, 0.109]
+    ],
+    "head": [
+     [0, 0.038],
+     [12800, 0.043],
+     [17650, 0.0505],
+     [20900, 0.053],
+     [107650, 0.058],
+     [269300, 0.0685],
+     [1616450, 0.0965],
+     [5000000, 0.103],
+     [25000000, 0.109]
+    ]
+   },
    "standardDeduction": {
     "single": 8000,
     "married": 16050,
     "head": 11200
    },
-   "exemptionPerDependent": 1000,
-   "brackets": {
-    "single": [
-     [
-      0,
-      0.038
-     ],
-     [
-      8500,
-      0.043
-     ],
-     [
-      11700,
-      0.0505
-     ],
-     [
-      13900,
-      0.053
-     ],
-     [
-      80650,
-      0.058
-     ],
-     [
-      215400,
-      0.0685
-     ],
-     [
-      1077550,
-      0.0965
-     ],
-     [
-      5000000,
-      0.103
-     ],
-     [
-      25000000,
-      0.109
-     ]
-    ],
-    "married": [
-     [
-      0,
-      0.038
-     ],
-     [
-      17150,
-      0.043
-     ],
-     [
-      23600,
-      0.0505
-     ],
-     [
-      27900,
-      0.053
-     ],
-     [
-      161550,
-      0.058
-     ],
-     [
-      323200,
-      0.0685
-     ],
-     [
-      2155350,
-      0.0965
-     ],
-     [
-      5000000,
-      0.103
-     ],
-     [
-      25000000,
-      0.109
-     ]
-    ],
-    "head": [
-     [
-      0,
-      0.038
-     ],
-     [
-      12800,
-      0.043
-     ],
-     [
-      17650,
-      0.0505
-     ],
-     [
-      20900,
-      0.053
-     ],
-     [
-      107650,
-      0.058
-     ],
-     [
-      269300,
-      0.0685
-     ],
-     [
-      1616450,
-      0.0965
-     ],
-     [
-      5000000,
-      0.103
-     ],
-     [
-      25000000,
-      0.109
-     ]
-    ]
+   "exemption": {
+    "filer": {
+     "single": 0,
+     "married": 0,
+     "head": 0
+    },
+    "perDependent": 1000
    },
    "recapture": {
     "incomeThreshold": 107650,
@@ -299,15 +380,96 @@
      "head": 107650
     }
    },
-   "employeeInsurance": {
-    "name": "Paid Family Leave",
-    "sourceIds": [
-     "ny-pfl-2027"
+   "insurance": [
+    {
+     "name": "Paid Family Leave",
+     "sourceIds": [
+      "ny-pfl-2027"
+     ],
+     "rate": 0.00452,
+     "annualCap": 451.81
+    }
+   ]
+  },
+  "TX": {
+   "name": "Texas",
+   "sourceIds": [
+    "tx-no-income-tax"
+   ],
+   "note": "Texas has no personal income tax.",
+   "brackets": {
+    "single": [
+     [0, 0]
     ],
-    "rate": 0.00452,
-    "annualCap": 451.81
+    "married": [
+     [0, 0]
+    ],
+    "head": [
+     [0, 0]
+    ]
    },
-   "note": "Rates are the 2027 schedule in Tax Law section 601. The standard deduction is carried over from 2026."
+   "standardDeduction": {
+    "single": 0,
+    "married": 0,
+    "head": 0
+   },
+   "exemption": {
+    "filer": {
+     "single": 0,
+     "married": 0,
+     "head": 0
+    },
+    "perDependent": 0
+   },
+   "insurance": []
+  },
+  "WA": {
+   "name": "Washington",
+   "sourceIds": [
+    "wa-paid-leave"
+   ],
+   "note": "Washington does not tax wages.",
+   "brackets": {
+    "single": [
+     [0, 0]
+    ],
+    "married": [
+     [0, 0]
+    ],
+    "head": [
+     [0, 0]
+    ]
+   },
+   "standardDeduction": {
+    "single": 0,
+    "married": 0,
+    "head": 0
+   },
+   "exemption": {
+    "filer": {
+     "single": 0,
+     "married": 0,
+     "head": 0
+    },
+    "perDependent": 0
+   },
+   "insurance": [
+    {
+     "name": "Paid Family and Medical Leave",
+     "sourceIds": [
+      "wa-paid-leave-2027"
+     ],
+     "rate": 0.008484,
+     "wageCap": "socialSecurity"
+    },
+    {
+     "name": "WA Cares",
+     "sourceIds": [
+      "wa-cares"
+     ],
+     "rate": 0.0058
+    }
+   ]
   }
  },
  "localities": {
@@ -320,58 +482,22 @@
    ],
    "brackets": {
     "single": [
-     [
-      0,
-      0.03078
-     ],
-     [
-      12000,
-      0.03762
-     ],
-     [
-      25000,
-      0.03819
-     ],
-     [
-      50000,
-      0.03876
-     ]
+     [0, 0.03078],
+     [12000, 0.03762],
+     [25000, 0.03819],
+     [50000, 0.03876]
     ],
     "married": [
-     [
-      0,
-      0.03078
-     ],
-     [
-      21600,
-      0.03762
-     ],
-     [
-      45000,
-      0.03819
-     ],
-     [
-      90000,
-      0.03876
-     ]
+     [0, 0.03078],
+     [21600, 0.03762],
+     [45000, 0.03819],
+     [90000, 0.03876]
     ],
     "head": [
-     [
-      0,
-      0.03078
-     ],
-     [
-      14400,
-      0.03762
-     ],
-     [
-      30000,
-      0.03819
-     ],
-     [
-      60000,
-      0.03876
-     ]
+     [0, 0.03078],
+     [14400, 0.03762],
+     [30000, 0.03819],
+     [60000, 0.03876]
     ]
    },
    "schoolTaxCredit": {
@@ -383,37 +509,37 @@
     "fixedIncomeLimit": 250000,
     "rateReduction": {
      "single": [
-      [
-       0,
-       0.00171
-      ],
-      [
-       12000,
-       0.00228
-      ]
+      [0, 0.00171],
+      [12000, 0.00228]
      ],
      "married": [
-      [
-       0,
-       0.00171
-      ],
-      [
-       21600,
-       0.00228
-      ]
+      [0, 0.00171],
+      [21600, 0.00228]
      ],
      "head": [
-      [
-       0,
-       0.00171
-      ],
-      [
-       14400,
-       0.00228
-      ]
+      [0, 0.00171],
+      [14400, 0.00228]
      ]
     },
     "rateReductionIncomeLimit": 500000
+   }
+  },
+  "marion-county": {
+   "name": "Marion County",
+   "state": "IN",
+   "sourceIds": [
+    "in-rates"
+   ],
+   "brackets": {
+    "single": [
+     [0, 0.0202]
+    ],
+    "married": [
+     [0, 0.0202]
+    ],
+    "head": [
+     [0, 0.0202]
+    ]
    }
   }
  }

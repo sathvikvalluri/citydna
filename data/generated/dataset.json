@@ -1,36 +1,157 @@
 {
-  "version": "2026.12-2a0f7428",
+  "version": "2026.12-64d118a6",
   "generatedAt": "2026-12-25",
   "synthetic": false,
   "cities": [
     {
-      "id": "phoenix",
-      "name": "Phoenix",
-      "state": "AZ",
-      "placeGeoid": "0455000",
-      "cbsa": "38060",
-      "hudArea": "Phoenix-Mesa-Chandler, AZ MSA",
+      "id": "atlanta",
+      "name": "Atlanta",
+      "state": "GA",
+      "placeGeoid": "1304000",
+      "cbsa": "12060",
+      "hudArea": "Atlanta-Sandy Springs-Roswell, GA HUD Metro FMR Area",
       "fairMarketRent": [
-        1390,
-        1493,
-        1734,
-        2287,
-        2537
+        1554,
+        1619,
+        1762,
+        2099,
+        2493
       ],
-      "cityMedianGrossRent": 1733.0,
-      "contractRentShare": 0.914,
+      "cityMedianGrossRent": 1818.0,
+      "contractRentShare": 0.923,
       "priceParity": {
-        "all": 103.476,
-        "goods": 94.746,
-        "services": 104.958
+        "all": 99.877,
+        "goods": 97.577,
+        "services": 98.485
       },
       "commute": {
-        "meanOneWayMinutes": 26.1,
-        "transitShare": 0.0171,
-        "driveShare": 0.787,
-        "noVehicleHouseholdShare": 0.0743
+        "meanOneWayMinutes": 26.7,
+        "transitShare": 0.0505,
+        "driveShare": 0.6246,
+        "noVehicleHouseholdShare": 0.1294
       },
-      "transitPassMonthly": 64
+      "transitPassMonthly": 95,
+      "population": 529101.0,
+      "walkBikeShare": 0.0512,
+      "restaurantsPer10k": 27.38,
+      "barsPer10k": 1.32,
+      "climate": {
+        "comfortableDays": 180,
+        "hotDays": 47,
+        "freezingNights": 36,
+        "wetDays": 116,
+        "julyHigh": 90,
+        "januaryLow": 36,
+        "station": "ATLANTA HARTSFIELD INTL AP, GA US"
+      },
+      "openLandShare": 0.0259,
+      "airports": {
+        "codes": [
+          "ATL"
+        ],
+        "annualBoardings": 51459786,
+        "internationalPassengers": 14283462
+      }
+    },
+    {
+      "id": "austin",
+      "name": "Austin",
+      "state": "TX",
+      "placeGeoid": "4805000",
+      "cbsa": "12420",
+      "hudArea": "Austin-Round Rock-San Marcos, TX MSA",
+      "fairMarketRent": [
+        1447,
+        1530,
+        1817,
+        2292,
+        2689
+      ],
+      "cityMedianGrossRent": 1740.0,
+      "contractRentShare": 0.9115,
+      "priceParity": {
+        "all": 97.344,
+        "goods": 92.218,
+        "services": 95.666
+      },
+      "commute": {
+        "meanOneWayMinutes": 24.3,
+        "transitShare": 0.0274,
+        "driveShare": 0.6767,
+        "noVehicleHouseholdShare": 0.0838
+      },
+      "transitPassMonthly": 41.25,
+      "population": 1002536.0,
+      "walkBikeShare": 0.0378,
+      "restaurantsPer10k": 19.29,
+      "barsPer10k": 2.19,
+      "climate": {
+        "comfortableDays": 213,
+        "hotDays": 123,
+        "freezingNights": 12,
+        "wetDays": 86,
+        "julyHigh": 97,
+        "januaryLow": 42,
+        "station": "AUSTIN-CAMP MABRY, TX US"
+      },
+      "openLandShare": 0.0461,
+      "airports": {
+        "codes": [
+          "AUS"
+        ],
+        "annualBoardings": 10651727,
+        "internationalPassengers": 1058414
+      }
+    },
+    {
+      "id": "boston",
+      "name": "Boston",
+      "state": "MA",
+      "placeGeoid": "2507000",
+      "cbsa": "14460",
+      "hudArea": "Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area",
+      "fairMarketRent": [
+        2440,
+        2518,
+        3008,
+        3584,
+        3953
+      ],
+      "cityMedianGrossRent": 2351.0,
+      "contractRentShare": 0.9268,
+      "priceParity": {
+        "all": 109.884,
+        "goods": 102.602,
+        "services": 104.791
+      },
+      "commute": {
+        "meanOneWayMinutes": 32.2,
+        "transitShare": 0.2656,
+        "driveShare": 0.3783,
+        "noVehicleHouseholdShare": 0.3603
+      },
+      "transitPassMonthly": 90,
+      "population": 670792.0,
+      "walkBikeShare": 0.1664,
+      "restaurantsPer10k": 26.85,
+      "barsPer10k": 1.52,
+      "climate": {
+        "comfortableDays": 181,
+        "hotDays": 14,
+        "freezingNights": 92,
+        "wetDays": 128,
+        "julyHigh": 82,
+        "januaryLow": 23,
+        "station": "BOSTON LOGAN INTL AP, MA US"
+      },
+      "openLandShare": 0.16,
+      "airports": {
+        "codes": [
+          "BOS"
+        ],
+        "annualBoardings": 21021153,
+        "internationalPassengers": 9062437
+      }
     },
     {
       "id": "chicago",
@@ -59,7 +180,131 @@
         "driveShare": 0.5266,
         "noVehicleHouseholdShare": 0.2667
       },
-      "transitPassMonthly": 75
+      "transitPassMonthly": 75,
+      "population": 2731618.0,
+      "walkBikeShare": 0.0797,
+      "restaurantsPer10k": 19.8,
+      "barsPer10k": 1.73,
+      "climate": {
+        "comfortableDays": 188,
+        "hotDays": 17,
+        "freezingNights": 121,
+        "wetDays": 126,
+        "julyHigh": 84,
+        "januaryLow": 19,
+        "station": "CHICAGO OHARE INTL AP, IL US"
+      },
+      "openLandShare": 0.0925,
+      "airports": {
+        "codes": [
+          "ORD",
+          "MDW"
+        ],
+        "annualBoardings": 50048447,
+        "internationalPassengers": 15107894
+      }
+    },
+    {
+      "id": "dallas",
+      "name": "Dallas",
+      "state": "TX",
+      "placeGeoid": "4819000",
+      "cbsa": "19100",
+      "hudArea": "Dallas, TX HUD Metro FMR Area",
+      "fairMarketRent": [
+        1491,
+        1536,
+        1807,
+        2275,
+        2892
+      ],
+      "cityMedianGrossRent": 1623.0,
+      "contractRentShare": 0.8897,
+      "priceParity": {
+        "all": 102.69,
+        "goods": 100.003,
+        "services": 100.595
+      },
+      "commute": {
+        "meanOneWayMinutes": 27.0,
+        "transitShare": 0.0254,
+        "driveShare": 0.7958,
+        "noVehicleHouseholdShare": 0.0924
+      },
+      "transitPassMonthly": 126,
+      "population": 1329489.0,
+      "walkBikeShare": 0.0218,
+      "restaurantsPer10k": 20.25,
+      "barsPer10k": 0.9,
+      "climate": {
+        "comfortableDays": 173,
+        "hotDays": 108,
+        "freezingNights": 23,
+        "wetDays": 82,
+        "julyHigh": 97,
+        "januaryLow": 38,
+        "station": "DALLAS LOVE FLD, TX US"
+      },
+      "openLandShare": 0.0333,
+      "airports": {
+        "codes": [
+          "DFW",
+          "DAL"
+        ],
+        "annualBoardings": 49448363,
+        "internationalPassengers": 12185973
+      }
+    },
+    {
+      "id": "indianapolis",
+      "name": "Indianapolis",
+      "state": "IN",
+      "placeGeoid": "1836003",
+      "cbsa": "26900",
+      "hudArea": "Indianapolis-Carmel, IN HUD Metro FMR Area",
+      "fairMarketRent": [
+        1187,
+        1336,
+        1536,
+        1991,
+        2425
+      ],
+      "cityMedianGrossRent": 1333.0,
+      "contractRentShare": 0.8485,
+      "priceParity": {
+        "all": 94.603,
+        "goods": 95.068,
+        "services": 96.312
+      },
+      "commute": {
+        "meanOneWayMinutes": 25.1,
+        "transitShare": 0.0121,
+        "driveShare": 0.8209,
+        "noVehicleHouseholdShare": 0.0861
+      },
+      "transitPassMonthly": 107.25,
+      "population": 898376.0,
+      "walkBikeShare": 0.0182,
+      "locality": "marion-county",
+      "restaurantsPer10k": 18.83,
+      "barsPer10k": 1.31,
+      "climate": {
+        "comfortableDays": 181,
+        "hotDays": 20,
+        "freezingNights": 106,
+        "wetDays": 128,
+        "julyHigh": 85,
+        "januaryLow": 21,
+        "station": "INDIANAPOLIS, IN US"
+      },
+      "openLandShare": 0.0134,
+      "airports": {
+        "codes": [
+          "IND"
+        ],
+        "annualBoardings": 5221447,
+        "internationalPassengers": null
+      }
     },
     {
       "id": "new-york",
@@ -89,7 +334,183 @@
         "noVehicleHouseholdShare": 0.5891
       },
       "transitPassMonthly": 151.67,
-      "locality": "nyc"
+      "population": 8584629.0,
+      "walkBikeShare": 0.1124,
+      "locality": "nyc",
+      "restaurantsPer10k": 24.88,
+      "barsPer10k": 1.84,
+      "climate": {
+        "comfortableDays": 186,
+        "hotDays": 17,
+        "freezingNights": 67,
+        "wetDays": 125,
+        "julyHigh": 85,
+        "januaryLow": 28,
+        "station": "NEW YORK CNTRL PK TWR, NY US"
+      },
+      "openLandShare": 0.1008,
+      "airports": {
+        "codes": [
+          "JFK",
+          "EWR",
+          "LGA",
+          "HPN"
+        ],
+        "annualBoardings": 71734415,
+        "internationalPassengers": 50615483
+      }
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "state": "AZ",
+      "placeGeoid": "0455000",
+      "cbsa": "38060",
+      "hudArea": "Phoenix-Mesa-Chandler, AZ MSA",
+      "fairMarketRent": [
+        1390,
+        1493,
+        1734,
+        2287,
+        2537
+      ],
+      "cityMedianGrossRent": 1733.0,
+      "contractRentShare": 0.914,
+      "priceParity": {
+        "all": 103.476,
+        "goods": 94.746,
+        "services": 104.958
+      },
+      "commute": {
+        "meanOneWayMinutes": 26.1,
+        "transitShare": 0.0171,
+        "driveShare": 0.787,
+        "noVehicleHouseholdShare": 0.0743
+      },
+      "transitPassMonthly": 64,
+      "population": 1665442.0,
+      "walkBikeShare": 0.0176,
+      "restaurantsPer10k": 16.85,
+      "barsPer10k": 0.8,
+      "climate": {
+        "comfortableDays": 169,
+        "hotDays": 173,
+        "freezingNights": 1,
+        "wetDays": 33,
+        "julyHigh": 106,
+        "januaryLow": 46,
+        "station": "PHOENIX SKY HARBOR INTL AP, AZ US"
+      },
+      "openLandShare": 0.1287,
+      "airports": {
+        "codes": [
+          "PHX",
+          "IWA"
+        ],
+        "annualBoardings": 26127310,
+        "internationalPassengers": 2714048
+      }
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "state": "CA",
+      "placeGeoid": "0667000",
+      "cbsa": "41860",
+      "hudArea": "San Francisco, CA HUD Metro FMR Area",
+      "fairMarketRent": [
+        2574,
+        3003,
+        3697,
+        4832,
+        5439
+      ],
+      "cityMedianGrossRent": 2508.0,
+      "contractRentShare": 0.945,
+      "priceParity": {
+        "all": 116.511,
+        "goods": 104.56,
+        "services": 109.957
+      },
+      "commute": {
+        "meanOneWayMinutes": 33.0,
+        "transitShare": 0.2522,
+        "driveShare": 0.3792,
+        "noVehicleHouseholdShare": 0.3231
+      },
+      "transitPassMonthly": 90,
+      "population": 826079.0,
+      "walkBikeShare": 0.1369,
+      "restaurantsPer10k": 39.12,
+      "barsPer10k": 4.7,
+      "climate": {
+        "comfortableDays": 294,
+        "hotDays": 3,
+        "freezingNights": 0,
+        "wetDays": 71,
+        "julyHigh": 66,
+        "januaryLow": 47,
+        "station": "SAN FRANCISCO DWTN, CA US"
+      },
+      "openLandShare": 0.2189,
+      "airports": {
+        "codes": [
+          "SFO",
+          "OAK"
+        ],
+        "annualBoardings": 30784344,
+        "internationalPassengers": 16196335
+      }
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle",
+      "state": "WA",
+      "placeGeoid": "5363000",
+      "cbsa": "42660",
+      "hudArea": "Seattle-Bellevue, WA HUD Metro FMR Area",
+      "fairMarketRent": [
+        2091,
+        2180,
+        2549,
+        3324,
+        3954
+      ],
+      "cityMedianGrossRent": 2120.0,
+      "contractRentShare": 0.9203,
+      "priceParity": {
+        "all": 111.934,
+        "goods": 106.723,
+        "services": 106.476
+      },
+      "commute": {
+        "meanOneWayMinutes": 27.6,
+        "transitShare": 0.1822,
+        "driveShare": 0.4749,
+        "noVehicleHouseholdShare": 0.2085
+      },
+      "transitPassMonthly": 108,
+      "population": 784757.0,
+      "walkBikeShare": 0.1138,
+      "restaurantsPer10k": 23.04,
+      "barsPer10k": 1.46,
+      "climate": {
+        "comfortableDays": 180,
+        "hotDays": 4,
+        "freezingNights": 25,
+        "wetDays": 156,
+        "julyHigh": 77,
+        "januaryLow": 38,
+        "station": "SEATTLE TACOMA INTL AP, WA US"
+      },
+      "openLandShare": 0.1422,
+      "airports": {
+        "codes": [
+          "SEA"
+        ],
+        "annualBoardings": 25417071,
+        "internationalPassengers": 6734655
+      }
     }
   ],
   "costs": {
@@ -152,7 +573,7 @@
       "sourceId": "hud-fmr-2027",
       "level": "metro",
       "period": "Oct 2026 to Sep 2027",
-      "note": "40th percentile, with basic utilities. HUD's areas: Phoenix metro; Chicago and its Illinois suburbs; New York City with Westchester, Rockland and Putnam."
+      "note": "40th percentile, with basic utilities. HUD areas can differ from city limits: New York includes Westchester, Rockland and Putnam, and San Francisco includes Marin and San Mateo."
     },
     "cityMedianGrossRent": {
       "label": "What current renters pay",
@@ -215,26 +636,117 @@
       "period": "2026",
       "note": "Average worker share, employer plans."
     },
-    "transitPhoenix": {
-      "label": "Phoenix transit",
-      "sourceId": "valley-metro-fares",
-      "level": "metro",
-      "period": "Dec 2026",
-      "note": "Monthly cap."
+    "restaurantsPer10k": {
+      "label": "Restaurants and bars",
+      "sourceId": "census-cbp",
+      "level": "county",
+      "period": "2023",
+      "note": "Businesses per 10,000 residents of the county holding the city center, or all of New York City."
     },
-    "transitChicago": {
+    "walkBikeShare": {
+      "label": "Walking and biking",
+      "sourceId": "census-acs",
+      "level": "city",
+      "period": "2025",
+      "note": "Share of workers who walk or bike to work. It shows habits, not how good the sidewalks are."
+    },
+    "climate": {
+      "label": "Weather",
+      "sourceId": "noaa-normals",
+      "level": "station",
+      "period": "1991 to 2020",
+      "note": "Averages at one weather station, usually the main airport. A comfortable day has a normal high of 60 to 85 degrees."
+    },
+    "openLandShare": {
+      "label": "Parks and nature",
+      "sourceId": "overture-land-use",
+      "level": "metro",
+      "period": "2026-12",
+      "note": "Share of land within 30 miles of city hall mapped as park or protected."
+    },
+    "annualBoardings": {
+      "label": "Airport size",
+      "sourceId": "faa-enplanements-2025",
+      "level": "metro",
+      "period": "2025",
+      "note": "Passengers boarding at metro-area airports with at least 1 million boardings."
+    },
+    "internationalPassengers": {
+      "label": "International flights",
+      "sourceId": "dot-international-2025",
+      "level": "metro",
+      "period": "2025",
+      "note": "Published only for the 40 busiest gateways. Indianapolis is not among them."
+    },
+    "transit-atlanta": {
+      "label": "Atlanta transit",
+      "sourceId": "marta-fares",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "30-day pass."
+    },
+    "transit-austin": {
+      "label": "Austin transit",
+      "sourceId": "capmetro-fares",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "Local monthly fare."
+    },
+    "transit-boston": {
+      "label": "Boston transit",
+      "sourceId": "mbta-fares",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "Monthly LinkPass for bus and subway."
+    },
+    "transit-chicago": {
       "label": "Chicago transit",
       "sourceId": "cta-fares-2026",
       "level": "city",
       "period": "Dec 2026",
       "note": "30-day pass."
     },
-    "transitNewYork": {
+    "transit-dallas": {
+      "label": "Dallas transit",
+      "sourceId": "dart-fares",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "Local monthly pass."
+    },
+    "transit-indianapolis": {
+      "label": "Indianapolis transit",
+      "sourceId": "indygo-fares",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "Weekly fare cap, over 52 weeks."
+    },
+    "transit-new-york": {
       "label": "New York transit",
       "sourceId": "mta-fares-2026",
       "level": "city",
-      "period": "2026",
+      "period": "Dec 2026",
       "note": "Weekly fare cap, over 52 weeks."
+    },
+    "transit-phoenix": {
+      "label": "Phoenix transit",
+      "sourceId": "valley-metro-fares",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "Monthly cap."
+    },
+    "transit-san-francisco": {
+      "label": "San Francisco transit",
+      "sourceId": "sfmta-fares-2027",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "Muni monthly pass from January 4, 2027, without BART."
+    },
+    "transit-seattle": {
+      "label": "Seattle transit",
+      "sourceId": "orca-fares-2026",
+      "level": "city",
+      "period": "Dec 2026",
+      "note": "Regional pass covering $3.00 trips."
     }
   }
 }

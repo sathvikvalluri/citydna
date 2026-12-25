@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+import sources from "@data/sources.json";
 import { computeTaxes, TAX_RULES, type FilingStatus } from "@/engine";
 import { marginalRate, progressiveTax } from "@/engine/tax/brackets";
-import { newYorkStateTax } from "@/engine/tax";
+import { stateIncomeTax } from "@/engine/tax";
 
 const STATUSES: FilingStatus[] = ["single", "married", "head"];
 const YEARS = [2026, 2027] as const;
@@ -80,13 +81,13 @@ describe("New York State against published figures", () => {
   ];
   it.each(recapture)("derives the published recapture for %s at %d", (status, taxable, expected) => {
     const r = TAX_RULES[2026].states.NY;
-    const extra = newYorkStateTax(taxable + 60_000, taxable, status, r) - progressiveTax(taxable, r.brackets[status]);
+    const extra = stateIncomeTax(taxable + 60_000, taxable, status, r) - progressiveTax(taxable, r.brackets[status]);
     expect(Math.abs(extra - expected)).toBeLessThanOrEqual(2);
   });
 
   it("phases recapture in linearly from $107,650", () => {
     const r = TAX_RULES[2026].states.NY;
-    const extra = (agi: number) => newYorkStateTax(agi, 100_000, "single", r) - progressiveTax(100_000, r.brackets.single);
+    const extra = (agi: number) => stateIncomeTax(agi, 100_000, "single", r) - progressiveTax(100_000, r.brackets.single);
     expect(extra(107_650)).toBe(0);
     expect(extra(132_650)).toBeCloseTo(extra(157_650) / 2, 6);
     expect(extra(200_000)).toBeCloseTo(extra(157_650), 6);
@@ -94,7 +95,7 @@ describe("New York State against published figures", () => {
 
   it("applies one flat rate once recapture is complete", () => {
     const r = TAX_RULES[2027].states.NY;
-    expect(newYorkStateTax(180_000, 170_000, "single", r)).toBeCloseTo(170_000 * 0.058, 6);
+    expect(stateIncomeTax(180_000, 170_000, "single", r)).toBeCloseTo(170_000 * 0.058, 6);
   });
 });
 
@@ -155,5 +156,65 @@ describe("payroll taxes", () => {
     const at = (w: number) => computeTaxes(input(w), { state: "NY" }, TAX_RULES[2026]).stateInsurance;
     expect(at(50_000)).toBeCloseTo(216, 6);
     expect(at(140_000)).toBe(411.91);
+  });
+});
+
+describe("states added in Phase 2", () => {
+  // Base amounts printed in the Franchise Tax Board's 2026 rate schedules.
+  const california: Record<FilingStatus, [number, number][]> = {
+    single: [[11456, 114.56], [27157, 428.58], [42861, 1056.74], [59498, 2054.96], [75197, 3310.88], [384109, 32039.7], [460927, 39951.95], [768213, 74675.27]],
+    married: [[22912, 229.12], [54314, 857.16], [85722, 2113.48], [118996, 4109.92], [150394, 6621.76], [768218, 64079.39], [921854, 79903.9]],
+    head: [[22927, 229.27], [54316, 857.05], [70018, 1485.13], [86654, 2483.29], [102356, 3739.45], [522385, 42802.15], [626864, 53563.49]],
+  };
+  it.each(STATUSES)("California matches the published %s schedule", (status) => {
+    for (const [income, tax] of california[status])
+      expect(Math.abs(progressiveTax(income, TAX_RULES[2026].states.CA.brackets[status]) - tax)).toBeLessThan(0.02);
+  });
+  it("California adds 1% above $1 million for every filing status", () => {
+    // The schedule's own base at the top bracket plus 1% of the part over $1 million.
+    const b = TAX_RULES[2026].states.CA.brackets;
+    expect(progressiveTax(1_536_426, b.married)).toBeCloseTo(149_350.54 + 5_364.26, 1);
+    expect(progressiveTax(1_044_771, b.head)).toBeCloseTo(100_786.98 + 447.71, 1);
+    expect(marginalRate(1_100_000, b.single)).toBeCloseTo(0.133, 10);
+  });
+  it("California takes exemption credits off the tax, not the income", () => {
+    const at = (children: number) => computeTaxes(input(120_000, { children }), { state: "CA" }, TAX_RULES[2026]).state;
+    expect(at(0)).toBeCloseTo(3310.88 + (120_000 - 5_900 - 75_197) * 0.093 - 158, 1);
+    expect(at(0) - at(1)).toBeCloseTo(491, 6);
+    expect(computeTaxes(input(12_000), { state: "CA" }, TAX_RULES[2026]).state).toBe(0);
+  });
+  it("Massachusetts deducts payroll tax only up to $2,000, and adds its surtax", () => {
+    const at = (w: number) => computeTaxes(input(w), { state: "MA" }, TAX_RULES[2026]).state;
+    expect(at(100_000)).toBeCloseTo((100_000 - 4_400 - 2_000) * 0.05, 6);
+    expect(at(20_000)).toBeCloseTo((20_000 - 4_400 - 1_530) * 0.05, 6);
+    const taxable = 1_300_000 - 6_400;
+    expect(at(1_300_000)).toBeCloseTo(taxable * 0.05 + (taxable - 1_107_750) * 0.04, 6);
+  });
+  it("Georgia and Indiana are flat above their deductions", () => {
+    expect(computeTaxes(input(90_000), { state: "GA" }, TAX_RULES[2026]).state).toBeCloseTo(75_000 * 0.0499, 6);
+    const family = { filingStatus: "married", children: 2 } as const;
+    const indiana = computeTaxes(input(90_000, family), { state: "IN", locality: "marion-county" }, TAX_RULES[2027]);
+    expect(indiana.state).toBeCloseTo((90_000 - 7_000) * 0.029, 6);
+    expect(indiana.local).toBeCloseTo((90_000 - 7_000) * 0.0202, 6);
+  });
+  it("Texas and Washington tax no wages, but Washington charges for two insurance plans", () => {
+    const at = (state: "TX" | "WA", w: number) => computeTaxes(input(w), { state }, TAX_RULES[2027]);
+    expect(at("TX", 200_000).state + at("TX", 200_000).stateInsurance).toBe(0);
+    expect(at("WA", 200_000).state).toBe(0);
+    // $1,631.47 is the state's published 2027 maximum for Paid Leave.
+    expect(at("WA", 300_000).stateInsurance - 300_000 * 0.0058).toBeCloseTo(1631.47, 2);
+  });
+  it("California disability insurance has no wage limit", () => {
+    expect(computeTaxes(input(500_000), { state: "CA" }, TAX_RULES[2027]).stateInsurance).toBeCloseTo(7_000, 6);
+  });
+  it("cites a known source for every rule", () => {
+    for (const year of YEARS) {
+      const r = TAX_RULES[year];
+      const plans = Object.values(r.states).flatMap((x) => x.insurance);
+      for (const { sourceIds } of [...Object.values(r.states), ...Object.values(r.localities), ...plans]) {
+        expect(sourceIds.length).toBeGreaterThan(0);
+        for (const id of sourceIds) expect(sources, id).toHaveProperty(id);
+      }
+    }
   });
 });

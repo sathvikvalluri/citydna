@@ -35,6 +35,21 @@ def validate(dataset: dict, sources: dict) -> list[str]:
             _between(p, f"{name} {key}", m[key], 0, 1)
         _between(p, f"{name} drive + transit share", m["transitShare"] + m["driveShare"], 0.2, 1)
         _between(p, f"{name} transit pass", c["transitPassMonthly"], 20, 300)
+        _between(p, f"{name} population", c["population"], 100_000, 10_000_000)
+        _between(p, f"{name} walk and bike share", c["walkBikeShare"], 0, 0.5)
+        _between(p, f"{name} restaurants per 10k", c["restaurantsPer10k"], 5, 100)
+        _between(p, f"{name} bars per 10k", c["barsPer10k"], 0.1, 20)
+        _between(p, f"{name} open land", c["openLandShare"], 0.001, 0.9)
+        w = c["climate"]
+        for key in ("comfortableDays", "hotDays", "freezingNights", "wetDays"):
+            _between(p, f"{name} {key}", w[key], 0, 365)
+        _between(p, f"{name} July high", w["julyHigh"], 50, 115)
+        _between(p, f"{name} January low", w["januaryLow"], -10, 70)
+        a = c["airports"]
+        _between(p, f"{name} boardings", a["annualBoardings"], 1_000_000, 100_000_000)
+        # None is allowed here: the source only covers the 40 busiest gateways.
+        if a["internationalPassengers"] is not None:
+            _between(p, f"{name} international", a["internationalPassengers"], 100_000, 100_000_000)
     costs = dataset["costs"]
     _between(p, "car cost", costs["carAnnualCost"], 3000, 15000)
     if len(costs["spendingByHouseholdSize"]) != 5:

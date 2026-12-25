@@ -4,13 +4,17 @@ export type ByStatus<T> = Record<FilingStatus, T>;
 export type Bracket = readonly [number, number];
 
 /** The geography a number actually describes. Shown next to it in the UI. */
-export type GeoLevel = "national" | "state" | "metro" | "city";
+export type GeoLevel = "national" | "state" | "metro" | "county" | "city" | "station";
+
+export type StateCode = "AZ" | "CA" | "GA" | "IL" | "IN" | "MA" | "NY" | "TX" | "WA";
+export type LocalityId = "nyc" | "marion-county";
 
 export interface City {
   id: string;
   name: string;
-  state: "AZ" | "IL" | "NY";
-  locality?: "nyc";
+  state: StateCode;
+  /** Set where residents also pay a city or county income tax. */
+  locality?: LocalityId;
   placeGeoid: string;
   cbsa: string;
   hudArea: string;
@@ -29,6 +33,33 @@ export interface City {
     noVehicleHouseholdShare: number;
   };
   transitPassMonthly: number;
+  population: number;
+  /** Share of workers who walk or bike to work (city). */
+  walkBikeShare: number;
+  /** Businesses per 10,000 residents of the central county. */
+  restaurantsPer10k: number;
+  barsPer10k: number;
+  climate: {
+    /** Days a year whose normal high is 60 to 85 F. */
+    comfortableDays: number;
+    /** Days at or above 90 F. */
+    hotDays: number;
+    /** Nights at or below 32 F. */
+    freezingNights: number;
+    /** Days with at least 0.01 inch of rain or melted snow. */
+    wetDays: number;
+    julyHigh: number;
+    januaryLow: number;
+    station: string;
+  };
+  /** Share of land within 30 miles of city hall that is park or protected. */
+  openLandShare: number;
+  airports: {
+    codes: string[];
+    annualBoardings: number;
+    /** null: no metro airport is among the 40 busiest US gateways, so the count is not published. */
+    internationalPassengers: number | null;
+  };
 }
 
 /** US-average annual spending for a household of a given size (BLS). */

@@ -1,0 +1,35 @@
+{
+  "read": "2026-12-25",
+  "why": "faa.gov and transportation.gov publish these tables as PDFs. Airports are those in the city's Census metro area with at least 1 million boardings a year. International counts cover the 40 busiest US gateways only, so an airport missing there is null, not zero.",
+  "boardingsSourceId": "faa-enplanements-2025",
+  "internationalSourceId": "dot-international-2025",
+  "airports": {
+    "atlanta": [{ "code": "ATL", "boardings": 51459786, "international": 14283462 }],
+    "austin": [{ "code": "AUS", "boardings": 10651727, "international": 1058414 }],
+    "boston": [{ "code": "BOS", "boardings": 21021153, "international": 9062437 }],
+    "chicago": [
+      { "code": "ORD", "boardings": 40680735, "international": 14384436 },
+      { "code": "MDW", "boardings": 9367712, "international": 723458 }
+    ],
+    "dallas": [
+      { "code": "DFW", "boardings": 41297009, "international": 12185973 },
+      { "code": "DAL", "boardings": 8151354, "international": null }
+    ],
+    "indianapolis": [{ "code": "IND", "boardings": 5221447, "international": null }],
+    "new-york": [
+      { "code": "JFK", "boardings": 30792806, "international": 33967985 },
+      { "code": "EWR", "boardings": 23464492, "international": 15105361 },
+      { "code": "LGA", "boardings": 16278532, "international": 1542137 },
+      { "code": "HPN", "boardings": 1198585, "international": null }
+    ],
+    "phoenix": [
+      { "code": "PHX", "boardings": 25094817, "international": 2714048 },
+      { "code": "IWA", "boardings": 1032493, "international": null }
+    ],
+    "san-francisco": [
+      { "code": "SFO", "boardings": 26251850, "international": 15383418 },
+      { "code": "OAK", "boardings": 4532494, "international": 812917 }
+    ],
+    "seattle": [{ "code": "SEA", "boardings": 25417071, "international": 6734655 }]
+  }
+}
