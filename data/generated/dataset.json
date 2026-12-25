@@ -1,0 +1,157 @@
+{
+ "version": "synthetic",
+ "generatedAt": "2026-12-25",
+ "synthetic": true,
+ "cities": [
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "state": "AZ",
+   "placeGeoid": "0",
+   "cbsa": "0",
+   "hudArea": "Synthetic",
+   "fairMarketRent": [
+    1300,
+    1400,
+    1700,
+    2300,
+    2600
+   ],
+   "cityMedianGrossRent": 1400,
+   "contractRentShare": 0.9,
+   "priceParity": {
+    "all": 100,
+    "goods": 100,
+    "services": 100
+   },
+   "commute": {
+    "meanOneWayMinutes": 26,
+    "transitShare": 0.02,
+    "driveShare": 0.98,
+    "noVehicleHouseholdShare": 0.08
+   },
+   "transitPassMonthly": 64
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "state": "IL",
+   "placeGeoid": "0",
+   "cbsa": "0",
+   "hudArea": "Synthetic",
+   "fairMarketRent": [
+    1400,
+    1500,
+    1700,
+    2200,
+    2600
+   ],
+   "cityMedianGrossRent": 1500,
+   "contractRentShare": 0.9,
+   "priceParity": {
+    "all": 104,
+    "goods": 104,
+    "services": 104
+   },
+   "commute": {
+    "meanOneWayMinutes": 34,
+    "transitShare": 0.2,
+    "driveShare": 0.8,
+    "noVehicleHouseholdShare": 0.27
+   },
+   "transitPassMonthly": 75
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "state": "NY",
+   "placeGeoid": "0",
+   "cbsa": "0",
+   "hudArea": "Synthetic",
+   "fairMarketRent": [
+    2400,
+    2500,
+    2900,
+    3600,
+    3900
+   ],
+   "cityMedianGrossRent": 2500,
+   "contractRentShare": 0.9,
+   "priceParity": {
+    "all": 112,
+    "goods": 112,
+    "services": 112
+   },
+   "commute": {
+    "meanOneWayMinutes": 41,
+    "transitShare": 0.5,
+    "driveShare": 0.5,
+    "noVehicleHouseholdShare": 0.55
+   },
+   "transitPassMonthly": 152,
+   "locality": "nyc"
+  }
+ ],
+ "costs": {
+  "spendingByHouseholdSize": [
+   {
+    "diningOut": 2400,
+    "entertainment": 2000,
+    "other": 3500,
+    "phone": 700,
+    "outOfPocketHealth": 1200
+   },
+   {
+    "diningOut": 4800,
+    "entertainment": 4000,
+    "other": 7000,
+    "phone": 1400,
+    "outOfPocketHealth": 2400
+   },
+   {
+    "diningOut": 7200,
+    "entertainment": 6000,
+    "other": 10500,
+    "phone": 2100,
+    "outOfPocketHealth": 3600
+   },
+   {
+    "diningOut": 9600,
+    "entertainment": 8000,
+    "other": 14000,
+    "phone": 2800,
+    "outOfPocketHealth": 4800
+   },
+   {
+    "diningOut": 12000,
+    "entertainment": 10000,
+    "other": 17500,
+    "phone": 3500,
+    "outOfPocketHealth": 6000
+   }
+  ],
+  "carAnnualCost": 6500,
+  "groceryAdultMonthly": {
+   "low": 298.6,
+   "moderate": 369.5,
+   "liberal": 460.9
+  },
+  "groceryChildMonthly": {
+   "low": 200,
+   "moderate": 250,
+   "liberal": 300
+  },
+  "healthPremiumAnnual": {
+   "single": 1672,
+   "family": 7471
+  }
+ },
+ "provenance": {
+  "fairMarketRent": {
+   "label": "fairMarketRent",
+   "sourceId": "hud-fmr-2027",
+   "level": "metro",
+   "period": "synthetic"
+  }
+ }
+}

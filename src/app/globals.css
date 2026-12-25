@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --color-ground: #e9eef0;
+  --color-sheet: #ffffff;
+  --color-ink: #14262d;
+  --color-soft: #4d626b;
+  --color-line: #cbd5d9;
+  --color-mark: #f2a600;
+  --color-short: #b3261e;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+body { background: var(--color-ground); color: var(--color-ink); font-family: var(--font-sans); }
+
+/* One variable family: expanded for headings and amounts, condensed for dense labels. */
+.wide { font-stretch: 118%; font-weight: 700; letter-spacing: -0.015em; }
+.tight { font-stretch: 82%; }
+.num { font-variant-numeric: tabular-nums; }
+
+:where(a, button, input, select, summary):focus-visible { outline: 3px solid var(--color-mark); outline-offset: 2px; }
+
+.field {
+  width: 100%; min-height: 2.5rem; border: 1px solid #8a9ba2; border-radius: 4px; background: #fff;
+  padding: 0.35rem 0.6rem; font-variant-numeric: tabular-nums;
+}
+select.field { padding-right: 0.25rem; }
+input[type="range"] { width: 100%; accent-color: var(--color-ink); min-height: 1.75rem; }
+
+.btn { min-height: 2.5rem; border: 1px solid var(--color-ink); border-radius: 4px; padding: 0.35rem 0.9rem; font-weight: 600; background: #fff; }
+.btn:hover { background: var(--color-ink); color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .morph { transition: width 0.25s ease, left 0.25s ease, height 0.25s ease; }
+}

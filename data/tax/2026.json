@@ -1,0 +1,62 @@
+{
+  "year": 2026,
+  "federal": {
+    "sourceIds": ["irs-ty2026"],
+    "standardDeduction": { "single": 16100, "married": 32200, "head": 24150 },
+    "brackets": {
+      "single": [[0, 0.1], [12400, 0.12], [50400, 0.22], [105700, 0.24], [201775, 0.32], [256225, 0.35], [640600, 0.37]],
+      "married": [[0, 0.1], [24800, 0.12], [100800, 0.22], [211400, 0.24], [403550, 0.32], [512450, 0.35], [768700, 0.37]],
+      "head": [[0, 0.1], [17700, 0.12], [67450, 0.22], [105700, 0.24], [201750, 0.32], [256200, 0.35], [640600, 0.37]]
+    }
+  },
+  "payroll": {
+    "sourceIds": ["ssa-wage-base"],
+    "socialSecurityRate": 0.062, "socialSecurityWageBase": 184500, "medicareRate": 0.0145,
+    "additionalMedicareRate": 0.009,
+    "additionalMedicareThreshold": { "single": 200000, "married": 250000, "head": 200000 }
+  },
+  "retirement": { "sourceIds": ["irs-401k-2026"], "employeeDeferralLimit": 24500 },
+  "states": {
+    "AZ": {
+      "kind": "flat", "name": "Arizona", "sourceIds": ["az-140a-2026"], "rate": 0.025,
+      "standardDeduction": { "single": 16100, "married": 32200, "head": 24150 },
+      "exemptionPerPerson": 0, "exemptionPerDependent": 0
+    },
+    "IL": {
+      "kind": "flat", "name": "Illinois", "sourceIds": ["il-700t-2026", "il-fy2026-15"], "rate": 0.0495,
+      "standardDeduction": { "single": 0, "married": 0, "head": 0 },
+      "exemptionPerPerson": 2925, "exemptionPerDependent": 2925,
+      "exemptionIncomeLimit": { "single": 250000, "married": 500000, "head": 250000 }
+    },
+    "NY": {
+      "kind": "graduated", "name": "New York", "sourceIds": ["ny-tax-law-601", "ny-it201-2026"],
+      "standardDeduction": { "single": 8000, "married": 16050, "head": 11200 },
+      "exemptionPerDependent": 1000,
+      "brackets": {
+        "single": [[0, 0.039], [8500, 0.044], [11700, 0.0515], [13900, 0.054], [80650, 0.059], [215400, 0.0685], [1077550, 0.0965], [5000000, 0.103], [25000000, 0.109]],
+        "married": [[0, 0.039], [17150, 0.044], [23600, 0.0515], [27900, 0.054], [161550, 0.059], [323200, 0.0685], [2155350, 0.0965], [5000000, 0.103], [25000000, 0.109]],
+        "head": [[0, 0.039], [12800, 0.044], [17650, 0.0515], [20900, 0.054], [107650, 0.059], [269300, 0.0685], [1616450, 0.0965], [5000000, 0.103], [25000000, 0.109]]
+      },
+      "recapture": {
+        "incomeThreshold": 107650, "phaseInRange": 50000,
+        "firstBracketStart": { "single": 80650, "married": 27900, "head": 107650 }
+      },
+      "employeeInsurance": { "name": "Paid Family Leave", "sourceIds": ["ny-pfl-2026"], "rate": 0.00432, "annualCap": 411.91 }
+    }
+  },
+  "localities": {
+    "nyc": {
+      "name": "New York City", "state": "NY", "sourceIds": ["ny-tax-law-1304", "ny-it201-2025"],
+      "brackets": {
+        "single": [[0, 0.03078], [12000, 0.03762], [25000, 0.03819], [50000, 0.03876]],
+        "married": [[0, 0.03078], [21600, 0.03762], [45000, 0.03819], [90000, 0.03876]],
+        "head": [[0, 0.03078], [14400, 0.03762], [30000, 0.03819], [60000, 0.03876]]
+      },
+      "schoolTaxCredit": {
+        "fixed": { "single": 63, "married": 125, "head": 63 }, "fixedIncomeLimit": 250000,
+        "rateReduction": { "single": [[0, 0.00171], [12000, 0.00228]], "married": [[0, 0.00171], [21600, 0.00228]], "head": [[0, 0.00171], [14400, 0.00228]] },
+        "rateReductionIncomeLimit": 500000
+      }
+    }
+  }
+}
