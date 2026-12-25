@@ -1,0 +1,33 @@
+name: Refresh data
+# Rebuilds the dataset from its public sources and, if anything changed, pushes
+# the result to a "data-refresh" branch for a person to review and merge.
+on:
+  schedule:
+    - cron: "17 9 3 * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/refresh-data.yml"]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run: { working-directory: pipeline }
+    env:
+      BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run citydna-data fetch-bls
+      - run: uv run citydna-data build --refresh
+      - name: Push changes for review
+        run: |
+          if [ -z "$(git status --porcelain -- snapshots ../data/generated)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B data-refresh
+          git add snapshots ../data/generated
+          git commit -m "Refresh city data"
+          git push --force origin data-refresh

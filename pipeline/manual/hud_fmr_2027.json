@@ -1,0 +1,10 @@
+{
+  "sourceId": "hud-fmr-2027",
+  "why": "huduser.gov answers automated downloads with a browser check, so these rows are transcribed. Phoenix and Chicago come from FY2027_FMR_Schedule.pdf; New York comes from HUD's area summary page. The 1, 2 and 3 bedroom values were cross-checked against a second publication.",
+  "read": "2026-12-25",
+  "areas": {
+    "METRO38060M38060": { "name": "Phoenix-Mesa-Chandler, AZ MSA", "rents": [1390, 1493, 1734, 2287, 2537] },
+    "METRO16980M16980": { "name": "Chicago-Joliet-Naperville, IL HUD Metro FMR Area", "rents": [1678, 1780, 2011, 2586, 2954] },
+    "METRO35620MM5600": { "name": "New York, NY HUD Metro FMR Area", "rents": [2593, 2729, 2971, 3760, 4121] }
+  }
+}

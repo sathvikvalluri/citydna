@@ -1,0 +1,25 @@
+{
+  "read": "2026-12-25",
+  "usdaFoodMonthly": {
+    "sourceId": "usda-food-2026",
+    "female19to50": { "low": 277.9, "moderate": 338.8, "liberal": 432.8 },
+    "male19to50": { "low": 319.3, "moderate": 400.2, "liberal": 489.0 },
+    "childrenByAge": {
+      "1": { "low": 167.1, "moderate": 188.5, "liberal": 229.0 },
+      "2-3": { "low": 175.0, "moderate": 209.3, "liberal": 254.2 },
+      "4-5": { "low": 180.6, "moderate": 224.2, "liberal": 270.9 },
+      "6-8": { "low": 263.2, "moderate": 307.6, "liberal": 360.6 },
+      "9-11": { "low": 273.3, "moderate": 353.9, "liberal": 412.7 }
+    }
+  },
+  "healthPremiumAnnual": { "sourceId": "kff-ehbs-2026", "single": 1672, "family": 7471 },
+  "vehicleSpendingPerHousehold": {
+    "sourceId": "bls-cesan-2025",
+    "vehiclePurchases": 5023, "gasoline": 2503, "otherVehicleExpenses": 4765
+  },
+  "transitMonthly": {
+    "phoenix": { "sourceId": "valley-metro-fares", "monthlyCap": 64 },
+    "chicago": { "sourceId": "cta-fares-2026", "monthlyCap": 75 },
+    "new-york": { "sourceId": "mta-fares-2026", "weeklyCap": 35 }
+  }
+}
