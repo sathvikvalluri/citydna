@@ -7,6 +7,7 @@ permissions:
 jobs:
   web:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,8 +17,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      # GitHub's runners come with Chrome, so nothing needs downloading.
       - run: npm run test:e2e
+        env: { CHROME_PATH: /usr/bin/google-chrome }
   pipeline:
     runs-on: ubuntu-latest
     defaults:
