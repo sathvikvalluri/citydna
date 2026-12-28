@@ -44,3 +44,11 @@ test("warns when the data is more than a year old", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText(/City data from/)).toContainText("may have changed");
 });
+
+test("link previews and the sitemap share one public address", async ({ page, request }) => {
+  await page.goto("/");
+  const image = new URL((await page.locator('meta[property="og:image"]').getAttribute("content"))!);
+  expect(image.protocol).toBe("https:");
+  expect((await request.get(image.pathname)).headers()["content-type"]).toBe("image/png");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain(`<loc>${image.origin}/cities/</loc>`);
+});

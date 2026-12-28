@@ -14,7 +14,7 @@ Vercel's free [Hobby plan](https://vercel.com/docs/plans/hobby) includes 100 GB 
 
 The Vercel Toolbar does not load on preview links, because the security policy blocks outside scripts. That is expected.
 
-**Your own domain:** add it under Settings, Domains. Then add an environment variable `SITE_URL`, for example `https://example.com`, and redeploy. It is used only for share previews and the sitemap.
+**Changing the address:** add the new one under Settings, Domains. Then change it in `src/lib/site.ts` and push to `main`. That file is used only for link previews and the sitemap. If you deploy your own copy, set the environment variable `SITE_URL` instead.
 
 **Check after the first deploy**
 
