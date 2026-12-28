@@ -22,7 +22,7 @@ export function AboutYou({ profile, onChange }: { profile: Profile; onChange: (p
         options={[["single", "Single"], ["married", "Married, filing jointly"], ["head", "Head of household"]] as const}
       />
       <SelectField
-        label="Children" value={profile.children} onChange={(children) => onChange({ children })}
+        label="Children" hint={profile.children > 0 ? "Tax credits assume ages 6 to 12. Child care is not included." : undefined} value={profile.children} onChange={(children) => onChange({ children })}
         options={(profile.filingStatus === "head" ? [1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5, 6]).map((n) => [n, String(n)] as const)}
       />
       <div className="grid grid-cols-2 gap-3">

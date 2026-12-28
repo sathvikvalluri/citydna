@@ -51,19 +51,21 @@ interface SelectFieldProps<T extends string | number> {
   value: T;
   options: readonly (readonly [T, string])[];
   onChange: (v: T) => void;
+  hint?: string;
 }
 
-export function SelectField<T extends string | number>({ label, value, options, onChange }: SelectFieldProps<T>) {
+export function SelectField<T extends string | number>({ label, value, options, onChange, hint }: SelectFieldProps<T>) {
   const id = useId();
   return (
     <div>
       <label htmlFor={id} className="mb-1 block text-sm font-medium">{label}</label>
       <select
-        id={id} className="field" value={String(value)}
+        id={id} className="field" value={String(value)} aria-describedby={hint ? `${id}-hint` : undefined}
         onChange={(e) => onChange(options.find(([v]) => String(v) === e.target.value)![0])}
       >
         {options.map(([v, text]) => <option key={v} value={String(v)}>{text}</option>)}
       </select>
+      {hint && <p id={`${id}-hint`} className="mt-1 text-xs text-soft">{hint}</p>}
     </div>
   );
 }

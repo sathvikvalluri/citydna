@@ -1,6 +1,6 @@
 import type { City, FilingStatus } from "../types";
 import { progressiveTax } from "./brackets";
-import type { LocalityRules, StateRules, TaxRules } from "./rules";
+import type { ChildCredit, LocalityRules, StateRules, TaxRules } from "./rules";
 
 export interface TaxInput {
   wages: number;
@@ -71,6 +71,25 @@ function localTax(agi: number, taxable: number, status: FilingStatus, r: Localit
   return Math.max(0, tax - credit);
 }
 
+/** A child credit after its income limit, before comparing it with the tax. */
+export function childCredit(children: number, agi: number, status: FilingStatus, r: ChildCredit): number {
+  const full = children * r.perChild;
+  if (!r.phaseOut) return full;
+  const { threshold, rounding, dollarsPerThousand = 0, sharePerThousand = 0 } = r.phaseOut;
+  const over = Math.max(0, agi - threshold[status]) / 1000;
+  const steps = rounding === "up" ? Math.ceil(over) : Math.floor(over);
+  return Math.max(0, full - steps * (dollarsPerThousand + sharePerThousand * full));
+}
+
+/** Income tax after the child credit. Negative when a family gets money back. */
+function federalTax(agi: number, status: FilingStatus, children: number, r: TaxRules["federal"]): number {
+  const tax = progressiveTax(Math.max(0, agi - r.standardDeduction[status]), r.brackets[status]);
+  const credit = childCredit(children, agi, status, r.childCredit);
+  if (credit <= tax) return tax - credit;
+  const { maxPerChild, earningsFloor, rate } = r.childCredit.refund;
+  return -Math.min(credit - tax, children * maxPerChild, Math.max(0, agi - earningsFloor) * rate);
+}
+
 export function computeTaxes(input: TaxInput, city: Pick<City, "state" | "locality">, rules: TaxRules): TaxResult {
   const { filingStatus: s, wages } = input;
   const payrollWages = Math.max(0, wages - input.healthPremium);
@@ -81,7 +100,7 @@ export function computeTaxes(input: TaxInput, city: Pick<City, "state" | "locali
   const medicare =
     payrollWages * p.medicareRate +
     Math.max(0, payrollWages - p.additionalMedicareThreshold[s]) * p.additionalMedicareRate;
-  const federal = progressiveTax(Math.max(0, agi - rules.federal.standardDeduction[s]), rules.federal.brackets[s]);
+  const federal = federalTax(agi, s, input.children, rules.federal);
 
   const sr = rules.states[city.state];
   const { exemption } = sr;
@@ -94,7 +113,9 @@ export function computeTaxes(input: TaxInput, city: Pick<City, "state" | "locali
       Math.min(socialSecurity + medicare, sr.payrollTaxDeductionCap ?? 0),
   );
   const credit = sr.credit ? sr.credit.filer[s] + input.children * sr.credit.perDependent : 0;
-  const state = Math.max(0, stateIncomeTax(agi, taxable, s, sr) - credit);
+  const beforeChildren = Math.max(0, stateIncomeTax(agi, taxable, s, sr) - credit);
+  const forChildren = sr.childCredit ? childCredit(input.children, agi, s, sr.childCredit) : 0;
+  const state = sr.childCredit?.refundable ? beforeChildren - forChildren : Math.max(0, beforeChildren - forChildren);
   const stateInsurance = sr.insurance.reduce((sum, plan) => {
     const base = plan.wageCap ? Math.min(wages, p.socialSecurityWageBase) : wages;
     return sum + Math.min(base * plan.rate, plan.annualCap ?? Infinity);

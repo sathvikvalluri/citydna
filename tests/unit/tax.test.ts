@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import sources from "@data/sources.json";
 import { computeTaxes, TAX_RULES, type FilingStatus } from "@/engine";
 import { marginalRate, progressiveTax } from "@/engine/tax/brackets";
-import { stateIncomeTax } from "@/engine/tax";
+import { childCredit, stateIncomeTax } from "@/engine/tax";
 
 const STATUSES: FilingStatus[] = ["single", "married", "head"];
 const YEARS = [2026, 2027] as const;
@@ -39,6 +39,48 @@ describe("progressive brackets", () => {
   it("handles zero income", () => {
     expect(progressiveTax(0, TAX_RULES[2026].federal.brackets.single)).toBe(0);
     expect(computeTaxes(input(0), { state: "NY", locality: "nyc" }, TAX_RULES[2026]).total).toBe(0);
+  });
+});
+
+describe("child tax credits", () => {
+  const { federal, states } = TAX_RULES[2026];
+  it("match the federal amount and its $50 per $1,000 cut, counting part of a thousand", () => {
+    const at = (agi: number, status: FilingStatus) => childCredit(2, agi, status, federal.childCredit);
+    expect(at(200_000, "single")).toBe(4400);
+    expect(at(200_001, "single")).toBe(4350);
+    expect(at(210_000, "head")).toBe(3900);
+    expect(at(400_000, "married")).toBe(4400);
+    expect(at(488_000, "married")).toBe(0);
+    expect(childCredit(1, 100_000, "single", TAX_RULES[2027].federal.childCredit)).toBe(2300);
+  });
+  it("lower federal tax by the full credit at a middle income", () => {
+    const at = (children: number) => computeTaxes(input(120_000, { filingStatus: "married", children }), { state: "TX" }, TAX_RULES[2026]).federal;
+    expect(at(0) - at(2)).toBeCloseTo(4400, 6);
+  });
+  it("pay out beyond the tax, up to the cap and 15% of earnings above $2,500", () => {
+    const at = (wages: number, children = 2) => computeTaxes(input(wages, { filingStatus: "head", children }), { state: "TX" }, TAX_RULES[2026]).federal;
+    expect(at(2_500)).toBeCloseTo(0, 6);
+    expect(at(12_500)).toBeCloseTo(-1500, 6);
+    // Tax is zero at $24,150, so 15% of $21,650 is held to 2 x $1,700.
+    expect(at(24_150)).toBeCloseTo(-3247.5, 6);
+    expect(at(26_150)).toBeCloseTo(-3400, 6);
+  });
+  it("follow New York's worksheet: $16.50 per full $1,000", () => {
+    const ny = states.NY.childCredit!;
+    expect(childCredit(2, 75_999, "head", ny)).toBe(1000);
+    expect(childCredit(2, 110_999, "head", ny)).toBeCloseTo(1000 - 35 * 16.5, 6);
+    expect(childCredit(1, 141_000, "married", ny)).toBe(0);
+  });
+  it("follow Arizona's printed factors", () => {
+    const az = states.AZ.childCredit!;
+    expect(childCredit(1, 200_500, "single", az)).toBeCloseTo(125 * 0.95, 6);
+    expect(childCredit(1, 409_500, "married", az)).toBeCloseTo(125 * 0.5, 6);
+    expect(childCredit(1, 219_001, "single", az)).toBeCloseTo(0, 6);
+  });
+  it("never pay out Arizona's credit, but do pay out Massachusetts's", () => {
+    const low = input(16_000, { filingStatus: "married", children: 2 });
+    expect(computeTaxes(low, { state: "AZ" }, TAX_RULES[2026]).state).toBe(0);
+    expect(computeTaxes(low, { state: "MA" }, TAX_RULES[2026]).state).toBeLessThan(0);
   });
 });
 

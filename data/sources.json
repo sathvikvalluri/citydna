@@ -411,5 +411,40 @@
     "url": "https://ops.fhwa.dot.gov/perf_measurement/ucr/reports/fy2025_q4.pdf",
     "license": "US government work",
     "period": "July to September 2025"
+  },
+  "usc-26-24": {
+    "publisher": "Legal Information Institute",
+    "title": "26 U.S. Code section 24: child tax credit",
+    "url": "https://www.law.cornell.edu/uscode/text/26/24",
+    "license": "Public law",
+    "period": "Tax years 2026 and 2027"
+  },
+  "irs-ctc-2026": {
+    "publisher": "IRS",
+    "title": "Rev. Proc. 2025-32, section 4.05 (child tax credit)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+    "license": "US government work",
+    "period": "Tax year 2026"
+  },
+  "ny-child-credit": {
+    "publisher": "New York State Department of Taxation and Finance",
+    "title": "Empire State child credit",
+    "url": "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm",
+    "license": "Public record",
+    "period": "Tax years 2026 and 2027"
+  },
+  "az-dependent-credit": {
+    "publisher": "Arizona Legislature",
+    "title": "A.R.S. 43-1073.01: dependent tax credit",
+    "url": "https://www.azleg.gov/ars/43/01073-01.htm",
+    "license": "Public record",
+    "period": "From tax year 2026"
+  },
+  "ma-child-credit": {
+    "publisher": "Commonwealth of Massachusetts",
+    "title": "Child and Family Tax Credit",
+    "url": "https://mass.gov/info-details/massachusetts-child-and-family-tax-credit",
+    "license": "Public record",
+    "period": "From tax year 2024"
   }
 }

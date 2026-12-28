@@ -13,6 +13,23 @@ export interface InsuranceRules {
   wageCap?: "socialSecurity";
 }
 
+/** Income limits for a child credit. The cut applies to each $1,000 over the threshold. */
+interface CreditPhaseOut {
+  threshold: ByStatus<number>;
+  /** How a part of $1,000 counts. */
+  rounding: "up" | "down";
+  /** The cut is either a fixed amount or a share of the whole credit. */
+  dollarsPerThousand?: number;
+  sharePerThousand?: number;
+}
+
+export interface ChildCredit {
+  sourceIds: string[];
+  /** For a child of 6 to 12, the age assumed throughout. */
+  perChild: number;
+  phaseOut?: CreditPhaseOut;
+}
+
 /** One shape for every state: a flat tax is a schedule with a single bracket. */
 export interface StateRules {
   name: string;
@@ -26,6 +43,8 @@ export interface StateRules {
     /** Above this adjusted gross income, exemptions are lost entirely (a cliff). */
     incomeLimit?: ByStatus<number>;
   };
+  /** Families get back any part above their state tax when it is refundable. */
+  childCredit?: ChildCredit & { refundable: boolean };
   /** Subtracted from the tax itself, never below zero (California). */
   credit?: { filer: ByStatus<number>; perDependent: number };
   /** Social Security and Medicare tax deductible from income, up to this much (Massachusetts). */
@@ -55,7 +74,13 @@ export interface LocalityRules {
 
 export interface TaxRules {
   year: number;
-  federal: { sourceIds: string[]; standardDeduction: ByStatus<number>; brackets: ByStatus<Bracket[]> };
+  federal: {
+    sourceIds: string[];
+    standardDeduction: ByStatus<number>;
+    brackets: ByStatus<Bracket[]>;
+    /** Any credit above the tax is paid out up to a cap and a share of earnings. */
+    childCredit: ChildCredit & { refund: { maxPerChild: number; earningsFloor: number; rate: number } };
+  };
   payroll: {
     sourceIds: string[];
     socialSecurityRate: number;

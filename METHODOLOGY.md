@@ -6,7 +6,7 @@
 2. **Health premium** is deducted before every tax (section 125 plan).
 3. **401(k)** is a percentage of salary, capped at the legal limit. It is deducted before income taxes but after payroll taxes.
 4. **Payroll taxes**: 6.2% Social Security up to the wage base, 1.45% Medicare, and 0.9% extra Medicare above $200,000 ($250,000 married).
-5. **Federal income tax** on what remains after the standard deduction.
+5. **Federal income tax** on what remains after the standard deduction, less the child tax credit.
 6. **State and city income tax**, below.
 7. **Take-home pay** minus modelled spending is **left over**. Left over plus your 401(k) and the employer match is **total savings**.
 
@@ -22,6 +22,19 @@
 - **Washington**: no tax on wages. Paid Leave (up to the wage base) and WA Cares (no limit) are included.
 - **Texas**: no income tax.
 - **New York City**: resident tax, less the school tax credits. The credit amounts come from the 2025 instructions and are carried forward.
+
+### Child tax credits
+
+Every child is assumed to be 6 to 12 years old, and a dependent who lives with you.
+
+| | Per child | Income limit | Paid out beyond your tax |
+| --- | --- | --- | --- |
+| Federal | $2,200 (2026), $2,300 (2027) | Less $50 per $1,000 above $200,000 ($400,000 joint), counting any part of $1,000 | Up to $1,700 (2026) or $1,800 (2027) a child, and 15% of earnings above $2,500 |
+| New York | $500 | Less $16.50 per full $1,000 above $75,000 ($110,000 joint) | Yes |
+| Arizona | $125 | Less 5% per $1,000 above $200,000 ($400,000 joint), counting any part | No |
+| Massachusetts | $440 | None | Yes |
+
+Not included: larger credits for younger children (New York, Georgia, California), Illinois's credit, which depends on the earned income credit, and the alternative federal payout for three or more children.
 
 ### New York recapture
 
@@ -135,7 +148,7 @@ Each year's salary is deflated to today's dollars, taxed under today's rules and
 - Timetables differ in age. IndyGo and AC Transit date from February 2024. Some agencies are not loaded, including SamTrans, Bee-Line, Metro-North and the Long Island Rail Road.
 - Overture place counts include some duplicates and closed businesses.
 
-- No child or earned-income tax credits, itemized deductions, second income, equity, or student loans. Families often owe less than shown.
+- No earned income or child care credits, itemized deductions, second income, equity, or student loans. Families on lower pay may owe less than shown. Child care is not in the budget.
 - HUD rent is a 40th percentile for a large area. New York's includes three suburban counties. It is not a neighborhood figure or a listing.
 - Average spending includes homeowners and all ages, not only recent graduates.
 - Local differences in car insurance and parking are not captured. This probably understates the cost of a car in Chicago and New York.

@@ -14,8 +14,8 @@ function SourceLink({ id }: { id: string }) {
 
 export default function Method() {
   const taxIds = [...new Set(Object.values(TAX_RULES).flatMap((r) => [
-    ...r.federal.sourceIds, ...r.payroll.sourceIds, ...r.retirement.sourceIds,
-    ...Object.values(r.states).flatMap((s) => [...s.sourceIds, ...s.insurance.flatMap((plan) => plan.sourceIds)]),
+    ...r.federal.sourceIds, ...r.federal.childCredit.sourceIds, ...r.payroll.sourceIds, ...r.retirement.sourceIds,
+    ...Object.values(r.states).flatMap((s) => [...s.sourceIds, ...(s.childCredit?.sourceIds ?? []), ...s.insurance.flatMap((plan) => plan.sourceIds)]),
     ...Object.values(r.localities).flatMap((l) => l.sourceIds),
   ]))];
   const notes = [...new Set(Object.values(TAX_RULES).flatMap((r) => Object.values(r.states)).flatMap((s) => (s.note ? [`${s.name}: ${s.note}`] : [])))];
@@ -29,6 +29,7 @@ export default function Method() {
         <ul>
           <li>Your health premium comes out before all taxes. Your 401(k) comes out before income tax, but after Social Security and Medicare.</li>
           <li>Income tax is charged bracket by bracket. State leave and disability insurance is included, as are New York City&rsquo;s and Marion County&rsquo;s own income taxes.</li>
+          <li>Child tax credits count each child as aged 6 to 12. That includes the federal credit and those of New York, Arizona and Massachusetts.</li>
           <li>Rent is HUD&rsquo;s Fair Market Rent for the home size you pick. That figure is the 40th percentile for the metro area and already includes basic utilities.</li>
           <li>Groceries follow a USDA food plan. Eating out, entertainment, health costs and other spending start from what an average US household of your size spends.</li>
           <li>Those US averages are scaled to local prices with the government&rsquo;s regional price index.</li>
@@ -62,7 +63,7 @@ export default function Method() {
 
         <h2>What this leaves out</h2>
         <ul>
-          <li>Child tax credits, itemized deductions, a second income, stock pay and student loans are not modeled. Families will often owe less tax than shown.</li>
+          <li>The earned income credit, child care credits, itemized deductions, a second income, stock pay and student loans are not modeled. Families on lower pay may owe less tax than shown. Child care costs are not included either.</li>
           <li>Average commute time describes the whole city, not your route. Pick a neighborhood to replace it with an estimate for your trip.</li>
           <li>Car costs start from a national average for all vehicles. Insurance and parking can differ a lot by city.</li>
           <li>In the ten-year view, tax brackets rise with inflation.</li>

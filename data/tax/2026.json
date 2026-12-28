@@ -4,6 +4,27 @@
   "sourceIds": [
    "irs-ty2026"
   ],
+  "childCredit": {
+   "sourceIds": [
+    "usc-26-24",
+    "irs-ctc-2026"
+   ],
+   "perChild": 2200,
+   "phaseOut": {
+    "threshold": {
+     "single": 200000,
+     "married": 400000,
+     "head": 200000
+    },
+    "rounding": "up",
+    "dollarsPerThousand": 50
+   },
+   "refund": {
+    "maxPerChild": 1700,
+    "earningsFloor": 2500,
+    "rate": 0.15
+   }
+  },
   "standardDeduction": {
    "single": 16100,
    "married": 32200,
@@ -75,6 +96,22 @@
     "head": [
      [0, 0.025]
     ]
+   },
+   "childCredit": {
+    "sourceIds": [
+     "az-dependent-credit"
+    ],
+    "perChild": 125,
+    "phaseOut": {
+     "threshold": {
+      "single": 200000,
+      "married": 400000,
+      "head": 200000
+     },
+     "rounding": "up",
+     "sharePerThousand": 0.05
+    },
+    "refundable": false
    },
    "standardDeduction": {
     "single": 16100,
@@ -287,6 +324,13 @@
      [1107750, 0.09]
     ]
    },
+   "childCredit": {
+    "sourceIds": [
+     "ma-child-credit"
+    ],
+    "perChild": 440,
+    "refundable": true
+   },
    "standardDeduction": {
     "single": 0,
     "married": 0,
@@ -352,6 +396,22 @@
      [5000000, 0.103],
      [25000000, 0.109]
     ]
+   },
+   "childCredit": {
+    "sourceIds": [
+     "ny-child-credit"
+    ],
+    "perChild": 500,
+    "phaseOut": {
+     "threshold": {
+      "single": 75000,
+      "married": 110000,
+      "head": 75000
+     },
+     "rounding": "down",
+     "dollarsPerThousand": 16.5
+    },
+    "refundable": true
    },
    "standardDeduction": {
     "single": 8000,
