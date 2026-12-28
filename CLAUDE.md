@@ -19,6 +19,8 @@ Compares job offers across US cities by what is left after taxes and living cost
 - Interface text is plain and short.
 
 ## Decisions
+- Security headers live in `vercel.json`. `scripts/serve.mjs` applies them locally, so browser tests run under them. Keep `docker/nginx.conf` in step.
+- Children are assumed to be 6 to 12 for tax credits.
 - Static site with no server. Travel times between tracts are precomputed into `public/areas` (written by `build-areas`, never by hand).
 - Neighborhoods are filtered, never scored. Subsidized-looking rents (code `l`) never meet a rent limit.
 - The neighborhood map is a small canvas renderer, not a map library.

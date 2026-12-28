@@ -43,7 +43,7 @@ test("sets cities aside when they miss a limit, and says why", async ({ page }) 
 
 test("the map picks a city by click or keyboard", async ({ page }) => {
   await page.goto("/cities");
-  const boston = page.getByRole("button", { name: /^Boston: number/ });
+  const boston = page.getByRole("button", { name: /^(\d+|–) Boston \d+ of 100/ });
   await boston.focus();
   await page.keyboard.press("Enter");
   await expect(boston).toHaveAttribute("aria-pressed", "true");
@@ -52,7 +52,7 @@ test("the map picks a city by click or keyboard", async ({ page }) => {
 
 test("an explored city becomes an offer", async ({ page }) => {
   await page.goto("/cities");
-  await page.getByRole("button", { name: /^Seattle: number/ }).click();
+  await page.getByRole("button", { name: /^(\d+|–) Seattle \d+ of 100/ }).click();
   await page.getByRole("link", { name: "Compare Seattle in detail" }).click();
   await expect(page.getByLabel("Salary", { exact: true })).toHaveCount(4);
   await expect(page.getByTestId("strands")).toContainText("Seattle");

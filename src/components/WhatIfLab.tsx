@@ -106,7 +106,7 @@ export function WhatIfLab() {
               ? <p className="text-sm text-soft">This budget already has no car.</p>
               : <CheckField label="Sell the car" checked={changes.sellCar === true} onChange={(sellCar) => set({ sellCar: sellCar || undefined })} hint="Replaces it with a transit pass" />}
             <SelectField label="Move to" value={newCity.id} onChange={(cityId) => set({ cityId })} options={dataset.cities.map((c) => [c.id, c.id === base.city.id ? `Stay in ${c.name}` : `${c.name}, ${c.state}`] as const)} />
-            <button type="button" className="justify-self-start text-sm text-soft underline hover:text-ink" onClick={() => setChanges({})}>Undo all changes</button>
+            <button type="button" className="justify-self-start min-h-8 text-sm text-soft underline hover:text-ink" onClick={() => setChanges({})}>Undo all changes</button>
           </div>
         </section>
         <div className="min-w-0 rounded bg-sheet">

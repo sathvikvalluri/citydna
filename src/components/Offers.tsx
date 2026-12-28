@@ -67,7 +67,7 @@ export function Offers({ scenario, names, onChange }: Props) {
                 </div>
               </details>
               {offers.length > 1 && (
-                <button type="button" className="justify-self-start text-sm text-soft underline hover:text-ink" onClick={() => onChange(offers.filter((o) => o.id !== offer.id))}>
+                <button type="button" className="justify-self-start min-h-8 text-sm text-soft underline hover:text-ink" onClick={() => onChange(offers.filter((o) => o.id !== offer.id))}>
                   Remove {names[i]}
                 </button>
               )}

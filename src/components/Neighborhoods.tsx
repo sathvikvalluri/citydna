@@ -207,7 +207,7 @@ export function Neighborhoods() {
       <SelectField label="Transit nearby" value={limits.minDepartures ?? 0} onChange={(v) => setLimit({ minDepartures: v || undefined })} options={[[0, "Any"], [6, "Some: 6 an hour"], [30, "Good: 30 an hour"], [80, "Great: 80 an hour"]] as const} />
       <SelectField label="Parks and open land" value={limits.minGreen ?? 0} onChange={(v) => setLimit({ minGreen: v || undefined })} options={[[0, "Any"], [0.05, "At least 5% of land"], [0.1, "At least 10% of land"], [0.2, "At least 20% of land"]] as const} />
       <CheckField label={`Inside ${city.name} city limits`} checked={limits.cityOnly === true} onChange={(v) => setLimit({ cityOnly: v || undefined })} />
-      <button type="button" className="justify-self-start text-sm text-soft underline hover:text-ink" onClick={() => setSearch({ limits: {} })}>Clear filters</button>
+      <button type="button" className="justify-self-start min-h-8 text-sm text-soft underline hover:text-ink" onClick={() => setSearch({ limits: {} })}>Clear filters</button>
       <p className="border-t border-line pt-3 text-xs text-soft">Nearby means within half a mile, about a ten minute walk.</p>
     </div>
   );

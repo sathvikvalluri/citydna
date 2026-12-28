@@ -1,0 +1,36 @@
+name: Refresh neighborhoods
+# Rebuilds rents, travel times and amenities for every census tract, then pushes
+# the result to an "area-refresh" branch for a person to review and merge.
+# A push that changes this file only tests the smallest city.
+on:
+  schedule:
+    - cron: "41 9 8 1,4,7,10 *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/refresh-areas.yml"]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: astral-sh/setup-uv@v5
+      - name: Build
+        working-directory: pipeline
+        run: uv run citydna-data build-areas ${{ github.event_name == 'push' && 'austin' || '' }}
+      - name: Check
+        run: npm ci && npx vitest run tests/unit/areas.test.ts
+      - name: Push changes for review
+        if: github.event_name != 'push'
+        run: |
+          if [ -z "$(git status --porcelain -- public/areas)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B area-refresh
+          git add public/areas
+          git commit -m "Refresh neighborhood data"
+          git push --force origin area-refresh

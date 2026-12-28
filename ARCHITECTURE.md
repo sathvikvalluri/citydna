@@ -38,11 +38,15 @@ state and federal tax rules ───────────> data/tax/<year>.j
 
 **The national map is plain SVG.** The pipeline projects state outlines with the Albers equal-area formula and writes paths. Ten dots on a fixed map need no tiles, map library or outside requests.
 
-**Speed.** Measured with `npm run bench` (Node 22, development machine): 0.6 microseconds for a budget, 23 to rank ten cities, 17 for the sensitivity analysis, and 24 to filter all 2,648 New York areas. Issuing the drawing commands for that map takes under 2 milliseconds a frame in Chrome. Building all ten cities' area files takes about 10 minutes of work, 3.5 of it for New York.
+**Speed.** Lighthouse on the production build in a simulated mid-range phone (sandbox, December 2026): 98 to 100 for performance on all five pages, largest paint by 1.1 seconds, 460 to 664 KB per page. Calculation times were measured with `npm run bench` (Node 22, development machine): 0.6 microseconds for a budget, 23 to rank ten cities, 17 for the sensitivity analysis, and 24 to filter all 2,648 New York areas. Issuing the drawing commands for that map takes under 2 milliseconds a frame in Chrome. Building all ten cities' area files takes about 10 minutes of work, 3.5 of it for New York.
 
 **Limits and preferences are separate.** Scores are normalized over all cities before limits apply. Tightening a limit removes cities and never reorders the ones that remain.
 
 **The build fails instead of guessing.** A missing input raises an error, out-of-range values stop the build, and CI rejects a dataset marked synthetic.
+
+**Security headers live in one file.** `vercel.json` sets the policy: scripts, data and connections only from this site, and no embedding in other pages. `scripts/serve.mjs` reads the same file, so the browser tests run under the real policy and one of them checks that a request to another site is blocked. Inline scripts are allowed because Next.js writes them into static pages. A nonce would need a server.
+
+**Neighborhood data refreshes separately.** It takes far longer to build and changes about 22 MB of files, so it runs every three months instead of monthly. Both refreshes push to a branch for review and never to `main`.
 
 ## Privacy
 

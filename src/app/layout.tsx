@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { dataset } from "@/lib/dataset";
+import { SITE } from "@/lib/site";
+import { DataAge } from "@/components/DataAge";
 import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: SITE,
+  openGraph: { type: "website", siteName: "CityDNA" },
+  twitter: { card: "summary_large_image" },
   title: "CityDNA: find where your pay and your life fit",
   description: "Compare job offers and find cities that fit you, after taxes, rent and everyday costs. Built on public data.",
 };
@@ -34,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         {children}
         <footer className="mx-auto max-w-[1400px] px-4 py-8 text-sm text-soft md:px-6">
-          Estimates for planning, not tax or financial advice. Your numbers stay in this browser.
+          Estimates for planning, not tax or financial advice. Your numbers stay in this browser. <DataAge />
         </footer>
       </body>
     </html>

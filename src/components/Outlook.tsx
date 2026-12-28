@@ -59,10 +59,10 @@ export function Outlook({ scenario, items, names, onChange }: { scenario: Scenar
                 </p>
               ))}
             </div>
-            <table className="sr-only">
+            <div className="sr-only"><table>
               <caption>{names[i]}, cumulative savings in today&rsquo;s dollars</caption>
               <tbody>{run.map((y) => <tr key={y.year}><th scope="row">Year {y.year}</th><td>{usd(y.cumulativeReal)}</td></tr>)}</tbody>
-            </table>
+            </table></div>
             {Math.abs(oneTime[i]!) >= 1 && (
               <p className="mt-2 text-sm text-soft">Year 1 includes {usd(oneTime[i]!)} from your bonus and move, after tax.</p>
             )}

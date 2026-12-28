@@ -117,7 +117,7 @@ export function Explorer() {
           )}
         </div>
       ))}
-      <button type="button" className="justify-self-start text-sm text-soft underline hover:text-ink" onClick={() => setPrefs({ weights: DEFAULT_PREFERENCES.weights, weather: DEFAULT_PREFERENCES.weather })}>
+      <button type="button" className="justify-self-start min-h-8 text-sm text-soft underline hover:text-ink" onClick={() => setPrefs({ weights: DEFAULT_PREFERENCES.weights, weather: DEFAULT_PREFERENCES.weather })}>
         Reset sliders
       </button>
       <details className="border-t border-line pt-3">
@@ -149,7 +149,7 @@ export function Explorer() {
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="wide text-2xl">Must-haves</h2>
               {active > 0
-                ? <button type="button" className="text-sm text-soft underline hover:text-ink" onClick={() => setPrefs({ limits: {} })}>Clear {active === 1 ? "1 limit" : `${active} limits`}</button>
+                ? <button type="button" className="min-h-8 text-sm text-soft underline hover:text-ink" onClick={() => setPrefs({ limits: {} })}>Clear {active === 1 ? "1 limit" : `${active} limits`}</button>
                 : <p className="text-sm text-soft">Optional. A city that misses one is set aside, whatever its score.</p>}
             </div>
             <div className="grid grid-cols-2 items-end gap-x-4 gap-y-3 md:grid-cols-4">

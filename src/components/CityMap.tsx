@@ -46,7 +46,8 @@ export function CityMap({ points, selected, onSelect, layer }: Props) {
           return (
             <g
               key={id} role="button" tabIndex={0} aria-pressed={selected === id} className="city-dot cursor-pointer"
-              aria-label={`${name}: ${out ? "outside your limits" : `number ${rank}`}, ${text}`}
+              // Starts with the visible text, so voice control can find it.
+              aria-label={`${rank ?? "–"} ${name} ${text}${out ? ", outside your limits" : ""}`}
               onClick={() => onSelect(id)}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(id); } }}
             >
@@ -54,10 +55,10 @@ export function CityMap({ points, selected, onSelect, layer }: Props) {
                 <circle cx={x} cy={y} r="26" fill="transparent" />
                 {selected === id && <circle cx={x} cy={y} r="18" fill="none" stroke="#f2a600" strokeWidth="4" />}
                 <circle cx={x} cy={y} r="14" fill={out ? "#fff" : stepColor(score)} stroke="#14262d" strokeWidth="1.5" strokeDasharray={out ? "3 3" : undefined} />
-                <text x={x} y={y + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={!out && dark ? "#fff" : "#14262d"}>{out ? "–" : rank}</text>
+                <text x={x} y={y + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={!out && dark ? "#fff" : "#14262d"}>{out ? "–" : rank}{" "}</text>
               </g>
               <g className="hidden sm:block" textAnchor={anchor} stroke="#f4f7f8" strokeWidth="4" strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
-                <text x={x + dx} y={y + dy} fontSize="15" fontWeight="700" fill="#14262d">{name}</text>
+                <text x={x + dx} y={y + dy} fontSize="15" fontWeight="700" fill="#14262d">{name}{" "}</text>
                 <text x={x + dx} y={y + dy + 16} fontSize="13" fill="#4d626b" className="num">{text}</text>
               </g>
             </g>

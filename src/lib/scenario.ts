@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { z } from "zod";
+import { z } from "./zod";
 import { FACTOR_IDS, type FactorId, type Weights } from "@/engine";
 import { cityById } from "./dataset";
 

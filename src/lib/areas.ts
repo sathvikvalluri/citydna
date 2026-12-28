@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod";
 import type { Area, TravelMode } from "@/engine";
 
 const ring = z.array(z.tuple([z.number(), z.number()]));

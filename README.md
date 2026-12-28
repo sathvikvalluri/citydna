@@ -14,6 +14,7 @@ It covers Atlanta, Austin, Boston, Chicago, Dallas, Indianapolis, New York, Phoe
 ```bash
 npm ci
 npm run dev            # http://localhost:3000
+npm run build && npm start   # the production build, with production headers
 ```
 
 Or with Docker, without installing Node:
@@ -49,6 +50,7 @@ The [refresh workflow](.github/workflows/refresh-data.yml) does the same each mo
 - [ARCHITECTURE.md](ARCHITECTURE.md): how the pieces fit and why
 - [METHODOLOGY.md](METHODOLOGY.md): every formula, assumption and known gap
 - [DATA_SOURCES.md](DATA_SOURCES.md): where each number comes from
+- [DEPLOY.md](DEPLOY.md): how to put it online and keep it current
 - [ROADMAP.md](ROADMAP.md): what comes next
 
 Estimates are for planning. They are not tax or financial advice.

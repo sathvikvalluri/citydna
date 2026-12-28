@@ -9,5 +9,5 @@ export default defineConfig({
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     { name: "phone", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: { command: "python3 -m http.server 4174 -d out", port: 4174, reuseExistingServer: false },
+  webServer: { command: "node scripts/serve.mjs 4174", port: 4174, reuseExistingServer: false },
 });

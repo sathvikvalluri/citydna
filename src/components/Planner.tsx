@@ -66,7 +66,7 @@ export function Planner() {
               <h2 className="wide text-2xl">Your offers</h2>
               {isExample
                 ? <p className="text-soft">These are examples. Type your own over them.</p>
-                : <button type="button" className="text-sm text-soft underline hover:text-ink" onClick={reset}>Clear and start over</button>}
+                : <button type="button" className="min-h-8 text-sm text-soft underline hover:text-ink" onClick={reset}>Clear and start over</button>}
             </div>
             <Offers scenario={scenario} names={names} onChange={(offers) => update((s) => ({ ...s, offers }))} />
           </section>

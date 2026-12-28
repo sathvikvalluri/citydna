@@ -21,8 +21,14 @@
 - Exact sensitivity analysis for the city ranking
 - PostGIS and FastAPI were planned and dropped: precomputed files answer the same questions with no server
 
-## Phase 4
+## Phase 4: done
+- Federal child tax credit, and those of New York, Arizona and Massachusetts
+- Security headers, accessibility tests on every page, layouts down to 320 pixels wide
+- Scheduled refresh for neighborhood data, and a warning when city data is over a year old
+- Vercel configuration, share preview, sitemap and [deployment guide](DEPLOY.md)
+
+## Later
+- Newer timetables for Indianapolis and the East Bay, and commuter rail around New York
 - HUD API access in place of transcribed rents (needs a free token)
-- Child tax credits and second incomes
-- Performance and accessibility audits
-- Hosting and public launch
+- Second incomes, child care costs and the earned income credit
+- More cities

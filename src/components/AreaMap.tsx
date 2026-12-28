@@ -244,8 +244,8 @@ export function AreaMap({ file, results, layer, workplace, selected, onSelect }:
       </div>
       <figcaption className="mt-3 flex flex-wrap items-end gap-x-5 gap-y-2 text-sm text-soft">
         {labels.length > 0 && (
-          <span className="num flex text-xs">
-            {labels.map((text, i) => <span key={text} className="w-13 sm:w-18"><span aria-hidden className="mb-1 block h-3" style={{ background: STEPS[i] }} />{text}</span>)}
+          <span className="num flex w-full max-w-md text-xs">
+            {labels.map((text, i) => <span key={text} className="min-w-0 flex-1"><span aria-hidden className="mb-1 block h-3" style={{ background: STEPS[i] }} />{text}</span>)}
           </span>
         )}
         <span><span aria-hidden className="mr-1.5 inline-block h-3 w-3 border border-line align-[-1px]" style={{ background: FILTERED }} />Outside your filters</span>
